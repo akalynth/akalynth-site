@@ -12,19 +12,21 @@ for accounts, characters, gold, inventory, property ownership, or receipts.
 
 ### Android distribution
 
-The Android client source in `akalynth/akalynth` currently establishes:
+The direct Android client uses application ID `com.akalynth.client` and
+requires Android 8.0 (API 26) or newer.
 
-- application ID `com.akalynth.client`;
-- version name `0.1.19-prod-v12`;
-- version code `2026082401`;
-- minimum SDK 26, equivalent to Android 8.0 or newer;
-- direct APK path `/download/akalynth-beta-v12.apk`;
-- checksum path `/download/akalynth-beta-v12.apk.sha256`.
+When JavaScript is available, `js/app.js` reads the public release record at
+`/v1/client/android-update?lane=prod`. It validates the release fields and
+checks that the APK URL points to the expected versioned HTTPS path on
+`akalynth.com` before updating the download links and release inspector.
+The checksum link points to the APK's adjacent `.sha256` file.
 
-The immutable filename retains `beta` for artifact compatibility. That filename
-is not used as a public release-stage claim. Neither APK byte size nor a digest
-value is copied into site content; the checksum file remains the authority for
-the current digest.
+The checked-in fallback is `0.1.23-prod-v17` (build `2026112902`). Without
+JavaScript or a valid release response, the download page links to
+`/download/akalynth-beta-v17.apk` and its checksum file. The inspector
+includes the recorded size, digest, source commit, UI contract and public
+signing-certificate fingerprint for that build. The `beta` segment in the
+immutable filename is retained for artifact compatibility.
 
 ### Account and character authority
 
