@@ -32,7 +32,7 @@ by relative path; only `/download/` links are root-absolute.
 
 | Path | Role |
 | --- | --- |
-| `index.html` | Landing and High City presentation |
+| `index.html` | Public landing page and world presentation |
 | `download.html` | Direct APK, checksum, install steps, release inspector |
 | `houses.html`, `market.html`, `shop.html` | Housing explainer, House Registry, Coin Exchange with the non-live Patron proposal |
 | `account.html` | Account and character portal (`#account-portal-root`) |
