@@ -4,32 +4,61 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#050910" />
+    <meta name="theme-color" content="#14110E" />
+    <link rel="icon" href="assets/rookguard-v1/favicon.ico" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/rookguard-v1/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <title>Characters & Account — Akalynth</title>
     <meta name="description" content="Sign in to manage your Akalynth account and view your character roster." />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="Akalynth" /><meta property="og:title" content="Characters & Account — Akalynth" /><meta property="og:image" content="assets/akalynth/visuals/og/02-rookguard-gate.og-1200x630.webp" />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Akalynth" /><meta property="og:title" content="Characters & Account — Akalynth" /><meta property="og:image" content="https://akalynth.com/assets/rookguard-v1/account.webp" />
     <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/fonts.css" /><link rel="stylesheet" href="css/theme-dark.css" /><link rel="stylesheet" href="css/theme-android.css" />
+    <link rel="stylesheet" href="css/rookguard.css" />
   </head>
   <body class="theme-dark" data-page="account">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" role="banner"><div class="header-inner">
-      <a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true">&#9670;</span><span class="brand-text"><span class="brand-name">Akalynth</span><span class="brand-tag">High City awaits</span></span></a>
-      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" /><label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-      <nav class="top-nav" aria-label="Primary"><ul><li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li><li><a class="tab-btn" href="houses.html" data-nav="houses">Houses</a></li><li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li><li><a class="tab-btn" href="shop.html" data-nav="shop">Shop</a></li><li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li><li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li><li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li></ul></nav>
-      <div class="header-actions"><details class="account-control"><summary class="is-active" id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters" aria-current="page">Characters</a><a href="account.html">Account</a><a href="download.html">Download</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details><a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v12.apk" download>DOWNLOAD ANDROID APK</a></div>
+      <a class="brand" href="index.html#home" aria-label="Akalynth home">
+          <img src="assets/rookguard-v1/logo-nav.webp" width="856" height="277" alt="Akalynth" />
+        </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" aria-controls="primary-navigation" /><label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="top-nav" id="primary-navigation" aria-label="Primary">
+          <ul>
+            <li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li>
+            <li><a class="tab-btn" href="houses.html" data-nav="houses">Housing</a></li>
+            <li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li>
+            <li><a class="tab-btn" href="shop.html" data-nav="shop">Shop</a></li>
+            <li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li>
+            <li><a class="tab-btn" href="chronicle.html" data-nav="chronicle">Chronicle</a></li>
+            <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
+            <li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li>
+          </ul>
+        </nav>
+      <div class="header-actions"><details class="account-control"><summary class="is-active" id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters" aria-current="page">Characters</a><a href="account.html">Account</a><a href="download.html">Download</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details><a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v17.apk" download>Download APK</a></div>
     </div></header>
 
     <div class="layout">
       <input class="aside-toggle" type="checkbox" id="aside-toggle" aria-label="Toggle account guide" /><label class="aside-bar" for="aside-toggle" aria-hidden="true"><span class="aside-bar__label">Identity</span><span class="aside-bar__chev">&#9662;</span></label>
       <aside class="sidebar" aria-label="Account guide">
         <section class="panel"><h2 class="panel-title">Companion identity</h2><div class="panel-body"><p class="muted small">Your selected account-owned character carries into the House Registry, Coin Exchange, Community identity, and support context.</p></div></section>
-        <section class="panel"><h2 class="panel-title">Continue on Android</h2><div class="panel-body"><a class="btn btn-gold btn-block" data-android-download href="/download/akalynth-beta-v12.apk" download>DOWNLOAD ANDROID APK</a><a class="btn btn-ghost btn-block" href="download.html">Install notes</a></div></section>
+        <section class="panel"><h2 class="panel-title">Continue on Android</h2><div class="panel-body"><a class="btn btn-gold btn-block" data-android-download href="/download/akalynth-beta-v17.apk" download>DOWNLOAD ANDROID APK</a><a class="btn btn-ghost btn-block" href="download.html">Install notes</a></div></section>
       </aside>
 
       <main class="content" id="main" tabindex="-1">
-        <p class="hero-kicker ak-badge ak-badge--inline">ACCOUNT COMPANION</p>
-        <h1 class="page-title">Characters & Account</h1>
-        <article class="parchment"><p class="lede">Manage your account and view your characters.</p></article>
+        <header class="rg-page-hero" aria-labelledby="account-title">
+          <div class="rg-page-copy">
+            <h1 class="page-title" id="account-title">Characters &amp; Account</h1>
+            <p class="rg-page-lede">Sign in to manage your characters, or create an account to begin your journey.</p>
+          </div>
+          <figure class="rg-page-art">
+            <img src="assets/rookguard-v1/account-640.webp"
+                 srcset="assets/rookguard-v1/account-640.webp 640w, assets/rookguard-v1/account-960.webp 960w, assets/rookguard-v1/account.webp 1600w"
+                 sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 480px"
+                 width="1600" height="1000" alt="Cloaked travellers and a crowned golden terminal at the gates of Rookguard." decoding="async" />
+            <figcaption>At the city gate · Concept art</figcaption>
+          </figure>
+        </header>
         <section id="characters" aria-labelledby="characters-heading"><h2 class="section-title ak-rule" id="characters-heading">Your roster</h2><div id="account-portal-root"><article class="parchment"><p class="muted">Loading account and character state…</p></article></div></section>
       </main>
     </div>

@@ -1,0 +1,12 @@
+{
+  "name": "Akalynth",
+  "short_name": "Akalynth",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#14110E",
+  "theme_color": "#14110E",
+  "icons": [
+    { "src": "assets/rookguard-v1/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/rookguard-v1/app-icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

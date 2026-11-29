@@ -16,6 +16,7 @@ It is an Android-only companion site for Akalynth's High City surface:
 - `community.html` read-only official/seed community boards
 - `forum.html` compatibility redirect that preserves board/thread queries
 - `support.html` FAQ and safe diagnostic-copy helper; no submission channel
+- `chronicle.html` illustrated entry to the Chronicle of Ages
 - `library.html` public-safe visual lore archive
 - `wallpapers.html` secondary public visual archive
 - `css/` and `js/` assets used by the static site
@@ -71,7 +72,7 @@ assertions, and the public boundary guard.
 
 ## Android release binding
 
-The checked-in `/download/akalynth-beta-v12.apk` links are the current
+The checked-in `/download/akalynth-beta-v17.apk` links are the current
 no-JavaScript fallback. At runtime `js/app.js` reads the public,
 credential-free prod Android update record, validates its Akalynth HTTPS
 authority and complete provenance shape, then updates every

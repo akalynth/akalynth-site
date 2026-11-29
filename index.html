@@ -3,60 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050910" />
-    <title>Akalynth &mdash; High City Awaits | Android MMO</title>
+    <meta name="theme-color" content="#14110E" />
+    <link rel="icon" href="assets/rookguard-v1/favicon.ico" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/rookguard-v1/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>AKALYNTH — A world that remembers you.</title>
     <meta
       name="description"
-      content="Akalynth is a top-down, server-authoritative MMO for Android. Begin in Rookguard, pass Tem's human check, and step into High City. Download the APK direct."
+      content="Create your Akalynth account and enter Rookguard on Android. Discover the House Registry, Coin Exchange and Chronicle."
     />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f1a13'/%3E%3Cpath d='M16 5l7 11-7 11-7-11z' fill='%23d9b25a'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Akalynth" />
-    <meta property="og:title" content="Akalynth &mdash; High City Awaits" />
+    <meta property="og:title" content="AKALYNTH — A world that remembers you." />
     <meta
       property="og:description"
       content="A top-down, server-authoritative MMO for Android. Begin in Rookguard and step into High City. Download the APK direct."
     />
-    <meta property="og:image" content="assets/akalynth/visuals/og/01-high-city-dawn.og-1200x630.webp" />
+    <meta property="og:image" content="https://akalynth.com/assets/rookguard-v1/social.webp" />
     <meta
       property="og:image:alt"
-      content="High City at dawn, with a luminous civic plaza and towers rising over Akalynth."
+      content="Rookguard concept art featuring the crowned golden terminal."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="assets/akalynth/visuals/og/01-high-city-dawn.og-1200x630.webp" />
+    <meta name="twitter:image" content="https://akalynth.com/assets/rookguard-v1/social.webp" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/theme-dark.css" />
     <link rel="stylesheet" href="css/theme-android.css" />
+    <link rel="stylesheet" href="css/rookguard.css" />
+    <noscript><style>
+      #world:target { display: block; }
+      .rg-home-layout:has(#world:target) #home { display: none; }
+    </style></noscript>
   </head>
   <body class="theme-dark" data-page="home">
-    <!--
-      Akalynth product site. Android-only: one installation channel, the direct APK.
-      Visual system is css/theme-dark.css + css/theme-android.css. No third-party assets.
-    -->
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" role="banner">
       <div class="header-inner">
-        <a class="brand" href="index.html#home" data-nav="home">
-          <span class="brand-mark" aria-hidden="true">&#9670;</span>
-          <span class="brand-text">
-            <span class="brand-name">Akalynth</span>
-            <span class="brand-tag">High City awaits</span>
-          </span>
+        <a class="brand" href="index.html#home" data-nav="home" aria-label="Akalynth home">
+          <img src="assets/rookguard-v1/logo-nav.webp" width="856" height="277" alt="Akalynth" />
         </a>
-        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" />
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" aria-controls="primary-navigation" />
         <label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-        <nav class="top-nav" aria-label="Primary">
+        <nav class="top-nav" id="primary-navigation" aria-label="Primary">
           <ul>
             <li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li>
-            <li><a class="tab-btn" href="houses.html" data-nav="houses">Houses</a></li>
+            <li><a class="tab-btn" href="houses.html" data-nav="houses">Housing</a></li>
             <li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li>
             <li><a class="tab-btn" href="shop.html" data-nav="shop">Shop</a></li>
-            <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
             <li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li>
+            <li><a class="tab-btn" href="chronicle.html" data-nav="chronicle">Chronicle</a></li>
+            <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
             <li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li>
           </ul>
         </nav>
@@ -70,154 +72,69 @@
               <button id="chrome-signout" type="button" hidden>Sign out</button>
             </nav>
           </details>
-          <a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v12.apk" download aria-label="Download Akalynth for Android">DOWNLOAD ANDROID APK</a>
+          <a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v17.apk" download aria-label="Download Akalynth for Android">Download APK</a>
         </div>
       </div>
     </header>
 
-    <div class="layout">
-      <input class="aside-toggle" type="checkbox" id="aside-toggle" aria-label="Toggle realm status panels" />
-      <label class="aside-bar" for="aside-toggle" aria-hidden="true"><span class="aside-bar__label">Realm Status</span><span class="aside-bar__chev" aria-hidden="true">&#9662;</span></label>
-      <aside class="sidebar" aria-label="Sidebar">
-        <section class="panel">
-          <h2 class="panel-title">Get Akalynth</h2>
-          <div class="panel-body">
-            <a class="btn btn-gold btn-block" data-android-download href="/download/akalynth-beta-v12.apk" download aria-label="Download Akalynth for Android">DOWNLOAD FOR ANDROID</a>
-            <ul class="status-list release-list">
-              <li>Version <strong data-android-version>0.1.19-prod-v12</strong></li>
-              <li>Build <strong data-android-version-code>2026082401</strong></li>
-              <li>Requires <strong>Android 8.0+</strong></li>
-            </ul>
-            <a class="btn btn-ghost btn-block" href="download.html" data-nav="download">Install notes &amp; checksum</a>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2 class="panel-title">Realm Status</h2>
-          <div class="panel-body">
-            <ul class="status-list">
-              <li><span class="dot dot-green"></span> Platform: <strong>Android</strong></li>
-              <li><span class="dot dot-green"></span> City: <strong>High City</strong></li>
-              <li><span class="dot dot-green"></span> Authority model: <strong>Server-side</strong></li>
-              <li><span class="dot dot-blue"></span> Guardian: <strong>Tem (anti-bot)</strong></li>
-            </ul>
-          </div>
-        </section>
-      </aside>
-
-      <main class="content" id="main" role="main" tabindex="-1">
-        <!-- HOME -->
-        <section class="tab-panel is-active" id="home" role="tabpanel">
-          <section class="marketing-hero ak-hero" aria-labelledby="home-title">
-            <img class="ak-hero__art" src="assets/akalynth/visuals/hero/01-high-city-dawn.hero-cover-1920x1080.webp"
-                 alt="High City at dawn, with a luminous civic plaza and towers rising over Akalynth."
-                 width="1920" height="1080" decoding="async" />
-            <span class="ak-hero__lamp ak-hero__lamp--gold" aria-hidden="true"></span>
-            <span class="ak-hero__lamp ak-hero__lamp--blue" aria-hidden="true"></span>
-            <span class="ak-ember ak-ember--1" aria-hidden="true"></span>
-            <span class="ak-ember ak-ember--2" aria-hidden="true"></span>
-            <span class="ak-ember ak-ember--3" aria-hidden="true"></span>
-            <div class="marketing-hero__shade">
-              <p class="hero-kicker ak-badge"><span class="ak-rune" aria-hidden="true"></span>AVAILABLE ON ANDROID</p>
-              <h1 class="page-title marketing-hero__title" id="home-title">High City<br />Awaits</h1>
-              <p class="marketing-hero__lede">
-                High City wakes at dawn above the VaultCore. You begin in Rookguard, meet Tem's human
-                check, and step through the gate into the first city &mdash; a top-down world where the
-                realm resolves what happened, and the chronicle keeps it.
-              </p>
-              <div class="hero-actions" aria-label="Primary actions">
-                <a class="btn btn-gold btn-hero" data-android-download href="/download/akalynth-beta-v12.apk" download aria-label="Download Akalynth for Android">DOWNLOAD FOR ANDROID</a>
-                <a class="btn btn-ghost" href="index.html#world" data-nav="world">EXPLORE HIGH CITY</a>
+    <div class="rg-home-layout">
+      <main class="content" id="main" tabindex="-1">
+        <section class="tab-panel is-active" id="home" aria-labelledby="home-title">
+          <div class="rg-hero">
+            <figure class="rg-hero-scene">
+              <img src="assets/rookguard-v1/hero-1280.webp"
+                   srcset="assets/rookguard-v1/hero-640.webp 640w, assets/rookguard-v1/hero-1280.webp 1280w, assets/rookguard-v1/hero-1920.webp 1920w, assets/rookguard-v1/hero.webp 2560w"
+                   sizes="(max-width: 700px) 100vw, (max-width: 1520px) 74vw, 1120px"
+                   alt="A crowned golden terminal welcomes travelers on the lantern-lit road to Rookguard’s castle gate."
+                   width="2560" height="1440" fetchpriority="high" />
+              <figcaption>Rookguard Gate · Concept art</figcaption>
+            </figure>
+            <div class="rg-hero-copy">
+              <p class="rg-kicker">Fantasy MMORPG for Android</p>
+              <h1 id="home-title">A world that<br /><em>remembers you.</em></h1>
+              <p class="rg-intro">Begin at the gates of Rookguard. Meet its guardian, find your way to High City, and leave your mark in the Chronicle.</p>
+              <div class="rg-actions">
+                <a class="btn btn-gold" href="register.html">Create account <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-ghost" data-android-download href="/download/akalynth-beta-v17.apk" download>Download Android <span aria-hidden="true">↓</span></a>
               </div>
-              <p class="hero-note">
-                Version <span data-android-version>0.1.19-prod-v12</span> &middot; Android 8.0 or newer &middot;
-                <a href="download.html" data-nav="download">install notes and checksum</a>
-              </p>
-              <dl class="ak-facts">
-                <div><dt>Platform</dt><dd>Android</dd></div>
-                <div><dt>World</dt><dd>Rookguard and High City</dd></div>
-                <div><dt>Distribution</dt><dd>Direct APK</dd></div>
-                <div><dt>Authority</dt><dd>Server-side</dd></div>
-              </dl>
+              <p class="rg-release">Android 8.0+ <span aria-hidden="true">·</span> <a href="download.html">Install notes &amp; checksum</a></p>
             </div>
-          </section>
-
-          <h2 class="section-title ak-rule">The Route</h2>
-          <div class="ak-route">
-            <article class="parchment ak-card">
-              <figure class="ak-card__fig">
-                <img src="assets/akalynth/visuals/banners/02-rookguard-gate.banner-1600x700.webp"
-                     alt="Rookguard gate with a glowing runestone table and an open path."
-                     loading="lazy" decoding="async" width="1600" height="700" />
-              </figure>
-              <p class="ak-eyebrow">First &middot; the threshold</p>
-              <h3 class="news-title">Rookguard</h3>
-              <p>
-                The stone antechamber every newcomer crosses before the world will admit them. Quiet,
-                warm, and short. You learn to move, to speak, and to answer the guardian. Beside the
-                corridor stand two old stones &mdash; the <strong>Runestone Table</strong> and the
-                <strong>Legend Stone</strong>.
-              </p>
-            </article>
-            <article class="parchment ak-card">
-              <figure class="ak-card__fig">
-                <img src="assets/akalynth/visuals/banners/01-high-city-dawn.banner-1600x700.webp"
-                     alt="High City at dawn with a luminous civic plaza and tall spires."
-                     loading="lazy" decoding="async" width="1600" height="700" />
-              </figure>
-              <p class="ak-eyebrow">Then &middot; the first city</p>
-              <h3 class="news-title">High City</h3>
-              <p>
-                Beyond the gate the walls give way and the city receives newcomers at its centre. Sky
-                Spires above, Archive Vaults below, a Market District at street level, and open plots
-                waiting for the players who will give a hall its guild and a plot its name.
-              </p>
-            </article>
           </div>
-
-          <h2 class="section-title ak-rule">Districts and Landmarks</h2>
-          <article class="parchment">
-            <div class="feature-grid">
-              <div class="feature"><h3>Trinity Nexus</h3><p>The civic centre where the city's orders meet, and where players gather between danger and errands.</p></div>
-              <div class="feature"><h3>Market District</h3><p>The service lane. Trade, stalls, house plots, and the ordinary business of a city that has to feed itself.</p></div>
-              <div class="feature"><h3>Archive Vaults</h3><p>The lower record halls, where law, memory, oath, and chronicle work are kept out of the weather.</p></div>
-              <div class="feature"><h3>Sky Spires</h3><p>High towers and upper routes. The first thing you see of High City, and the last you lose sight of.</p></div>
-              <div class="feature"><h3>Dream Sanctums</h3><p>A quiet quarter given over to memory, dream, echo, and the sigil traditions that go with them.</p></div>
-              <div class="feature"><h3>Ley Core</h3><p>The deep power and memory heart beneath the city, and the reason the stones hold together.</p></div>
+          <section class="rg-guide" aria-labelledby="guide-title">
+            <div class="rg-section-head">
+              <h2 id="guide-title">Explore the realm</h2>
+              <a href="index.html#world" data-nav="world">Discover High City <span aria-hidden="true">→</span></a>
             </div>
-          </article>
-
-          <h2 class="section-title ak-rule">A World That Remembers What Happened</h2>
-          <article class="parchment proof-strip">
-            <div>
-              <h2 class="news-title">The realm decides</h2>
-              <p>The server resolves movement, actions, and world state. Your client asks. It never rules, and it is never the source of truth.</p>
+            <div class="rg-guide-grid">
+              <a class="rg-guide-card" href="market.html">
+                <img src="assets/rookguard-v1/market-640.webp"
+                     srcset="assets/rookguard-v1/market-640.webp 640w, assets/rookguard-v1/market-960.webp 960w, assets/rookguard-v1/market.webp 1600w"
+                     sizes="(max-width: 700px) 92vw, (max-width: 1420px) 31vw, 440px"
+                     width="1600" height="1000" alt="" loading="lazy" decoding="async" />
+                <div><h3>House Registry</h3><p>Browse plots and their sale histories.</p><span aria-hidden="true">→</span></div>
+              </a>
+              <a class="rg-guide-card" href="community.html">
+                <img src="assets/rookguard-v1/community-640.webp"
+                     srcset="assets/rookguard-v1/community-640.webp 640w, assets/rookguard-v1/community-960.webp 960w, assets/rookguard-v1/community.webp 1600w"
+                     sizes="(max-width: 700px) 92vw, (max-width: 1420px) 31vw, 440px"
+                     width="1600" height="1000" alt="" loading="lazy" decoding="async" />
+                <div><h3>Community</h3><p>Read the notices on the town boards.</p><span aria-hidden="true">→</span></div>
+              </a>
+              <a class="rg-guide-card" href="chronicle.html">
+                <img src="assets/rookguard-v1/chronicle-640.webp"
+                     srcset="assets/rookguard-v1/chronicle-640.webp 640w, assets/rookguard-v1/chronicle-960.webp 960w, assets/rookguard-v1/chronicle.webp 1600w"
+                     sizes="(max-width: 700px) 92vw, (max-width: 1420px) 31vw, 440px"
+                     width="1600" height="1000" alt="" loading="lazy" decoding="async" />
+                <div><h3>The Chronicle</h3><p>Open the illustrated Chronicle of Ages.</p><span aria-hidden="true">→</span></div>
+              </a>
             </div>
-            <div>
-              <h2 class="news-title">The chronicle keeps it</h2>
-              <p>Meaningful actions land in a verifiable chronicle rather than disappearing into a black box you have to take on faith.</p>
-            </div>
-            <div>
-              <h2 class="news-title">Tem stands watch</h2>
-              <p>Newcomers meet Tem in Rookguard with a friendly challenge, so that human adventurers &mdash; not bots &mdash; earn the spoils.</p>
-            </div>
-          </article>
-
-          <section class="ak-cta" aria-labelledby="cta-title">
-            <img class="ak-cta__art" src="assets/akalynth/visuals/banners/10-vaultcore-prime.banner-1600x700.webp"
-                 alt="" loading="lazy" decoding="async" width="1600" height="700" aria-hidden="true" />
-            <div class="ak-cta__body">
-              <h2 class="section-title" id="cta-title">The gate is open</h2>
-              <p>Akalynth is available for Android. One download, one install, and Rookguard is waiting on the other side of it.</p>
-              <a class="btn btn-gold btn-hero" data-android-download href="/download/akalynth-beta-v12.apk" download aria-label="Download Akalynth for Android">DOWNLOAD FOR ANDROID</a>
-              <p class="small muted">Version <span data-android-version>0.1.19-prod-v12</span> &middot; Android 8.0 or newer &middot; <a href="download.html" data-nav="download">install notes</a></p>
-            </div>
+            <p class="rg-caption">Rookguard concept illustrations</p>
           </section>
         </section>
 
         <!-- WORLD -->
-        <section class="tab-panel" id="world" role="tabpanel" hidden>
-          <h1 class="page-title">High City</h1>
+        <section class="tab-panel" id="world" aria-labelledby="world-title" hidden>
+          <h1 class="page-title" id="world-title">High City</h1>
           <article class="parchment">
             <p class="lede">
               The first city of Akalynth: a readable top-down city with quiet gathering places, service
@@ -226,7 +143,8 @@
             </p>
           </article>
 
-          <h2 class="section-title ak-rule">High City And The Wider World</h2>
+          <h2 class="section-title ak-rule">High City and the wider world</h2>
+          <p class="rg-caption">Concept art from the realm archive</p>
           <section class="visual-card-grid" aria-label="Akalynth visual region cards">
             <article class="visual-card"><a href="assets/akalynth/visuals/cards/01-high-city-dawn.card-800x1000.webp"><img src="assets/akalynth/visuals/cards/01-high-city-dawn.card-800x1000.webp" alt="High City at dawn with a luminous civic plaza and tall spires." loading="lazy" decoding="async" width="800" height="1000" /><span class="visual-card__shade"></span><span class="visual-card__body"><strong>High City At Dawn</strong><span>The first city rises around a blue civic nexus.</span></span></a></article>
             <article class="visual-card"><a href="assets/akalynth/visuals/cards/02-rookguard-gate.card-800x1000.webp"><img src="assets/akalynth/visuals/cards/02-rookguard-gate.card-800x1000.webp" alt="Rookguard gate with a glowing runestone table and an open path." loading="lazy" decoding="async" width="800" height="1000" /><span class="visual-card__shade"></span><span class="visual-card__body"><strong>Rookguard Gate</strong><span>The bounded threshold for first movement, speech, and Tem.</span></span></a></article>
@@ -286,14 +204,8 @@
 
     <footer class="site-footer" role="contentinfo">
       <div class="footer-inner">
-        <p class="footer-dl">
-          <a class="btn btn-gold" data-android-download href="/download/akalynth-beta-v12.apk" download aria-label="Download Akalynth for Android">DOWNLOAD FOR ANDROID</a>
-        </p>
-        <p>&copy; <span id="year"></span> Akalynth &middot; High City</p>
-        <p class="small muted">
-          Version <span data-android-version>0.1.19-prod-v12</span> &middot; Android 8.0 or newer &middot; direct APK.
-          <a href="download.html" data-nav="download">Install notes and checksum</a>.
-        </p>
+        <img class="rg-footer-mark" src="assets/rookguard-v1/mark-mascot.webp" width="296" height="416" alt="" />
+        <p>&copy; <span id="year"></span> Akalynth</p>
         <p class="small muted footer-links">
           <a href="index.html#world" data-nav="world">High City</a> &middot;
           <a href="houses.html" data-nav="houses">Houses</a> &middot;
@@ -302,6 +214,7 @@
           <a href="market.html" data-nav="market">Market</a> &middot;
           <a href="shop.html" data-nav="shop">Shop</a> &middot;
           <a href="community.html" data-nav="community">Community</a> &middot;
+          <a href="chronicle.html">Chronicle</a> &middot;
           <a href="support.html" data-nav="support">Support</a> &middot;
           <a href="download.html" data-nav="download">Download</a>
         </p>

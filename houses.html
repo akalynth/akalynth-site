@@ -3,38 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050910" />
+    <meta name="theme-color" content="#14110E" />
+    <link rel="icon" href="assets/rookguard-v1/favicon.ico" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/rookguard-v1/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <title>Houses of High City — Akalynth</title>
     <meta name="description" content="Discover housing in High City, then visit the server-backed House Registry to find an available plot." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Akalynth" />
     <meta property="og:title" content="Houses of High City — Akalynth" />
     <meta property="og:description" content="A place to return to, shaped inside High City." />
-    <meta property="og:image" content="assets/akalynth/visuals/og/01-high-city-dawn.og-1200x630.webp" />
+    <meta property="og:image" content="https://akalynth.com/assets/rookguard-v1/housing.webp" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/theme-dark.css" />
     <link rel="stylesheet" href="css/theme-android.css" />
+    <link rel="stylesheet" href="css/rookguard.css" />
   </head>
   <body class="theme-dark" data-page="houses">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" role="banner">
       <div class="header-inner">
-        <a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true">&#9670;</span><span class="brand-text"><span class="brand-name">Akalynth</span><span class="brand-tag">High City awaits</span></span></a>
-        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" />
+        <a class="brand" href="index.html#home" aria-label="Akalynth home">
+          <img src="assets/rookguard-v1/logo-nav.webp" width="856" height="277" alt="Akalynth" />
+        </a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" aria-controls="primary-navigation" />
         <label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-        <nav class="top-nav" aria-label="Primary"><ul>
-          <li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li>
-          <li><a class="tab-btn is-active" href="houses.html" data-nav="houses" aria-current="page">Houses</a></li>
-          <li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li>
-          <li><a class="tab-btn" href="shop.html" data-nav="shop">Shop</a></li>
-          <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
-          <li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li>
-          <li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li>
-        </ul></nav>
+        <nav class="top-nav" id="primary-navigation" aria-label="Primary">
+          <ul>
+            <li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li>
+            <li><a class="tab-btn is-active" href="houses.html" data-nav="houses" aria-current="page">Housing</a></li>
+            <li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li>
+            <li><a class="tab-btn" href="shop.html" data-nav="shop">Shop</a></li>
+            <li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li>
+            <li><a class="tab-btn" href="chronicle.html" data-nav="chronicle">Chronicle</a></li>
+            <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
+            <li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li>
+          </ul>
+        </nav>
         <div class="header-actions">
           <details class="account-control"><summary id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters">Characters</a><a href="account.html">Account</a><a href="download.html">Download</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details>
-          <a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v12.apk" download>DOWNLOAD ANDROID APK</a>
+          <a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v17.apk" download>Download APK</a>
         </div>
       </div>
     </header>
@@ -48,10 +59,20 @@
       </aside>
 
       <main class="content" id="main" tabindex="-1">
-        <section class="marketing-hero page-hero" aria-labelledby="houses-title">
-          <img class="page-hero__art" src="assets/akalynth/visuals/banners/01-high-city-dawn.banner-1600x700.webp" alt="High City at dawn, where residential plots sit beside civic streets." width="1600" height="700" />
-          <div class="marketing-hero__shade"><p class="hero-kicker ak-badge">HOUSES OF HIGH CITY</p><h1 class="page-title" id="houses-title">A place the city remembers</h1><p class="marketing-hero__lede">A house is a return point inside High City: a claimed plot, an interior, and room for a player to give the stones a story.</p><div class="hero-actions"><a class="btn btn-gold" href="market.html">VISIT THE HOUSE REGISTRY</a><a class="btn btn-ghost" href="index.html#world">EXPLORE HIGH CITY</a></div></div>
-        </section>
+        <header class="rg-page-hero" aria-labelledby="houses-title">
+          <div class="rg-page-copy">
+            <h1 class="page-title" id="houses-title">Houses of High City</h1>
+            <p class="rg-page-lede">Find a home in the city. The House Registry lists plots for sale and records who holds them.</p>
+            <div class="hero-actions"><a class="btn btn-gold" href="market.html">Visit the House Registry</a><a class="btn btn-ghost" href="index.html#world">Explore High City</a></div>
+          </div>
+          <figure class="rg-page-art">
+            <img src="assets/rookguard-v1/housing-640.webp"
+                 srcset="assets/rookguard-v1/housing-640.webp 640w, assets/rookguard-v1/housing-960.webp 960w, assets/rookguard-v1/housing.webp 1600w"
+                 sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 480px"
+                 width="1600" height="1000" alt="A bed beside a glowing hearth, with the crowned golden terminal on the mantel." decoding="async" />
+            <figcaption>A Rookguard hearth · Concept art</figcaption>
+          </figure>
+        </header>
 
         <h2 class="section-title ak-rule">How housing works</h2>
         <section class="step-grid" aria-label="Housing steps">

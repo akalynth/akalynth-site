@@ -346,21 +346,27 @@
     return DISCOVERY_BY_GRAPH_ID[graphIdForAsset(asset)] || null;
   }
 
-  function buildRelatedLinks(asset) {
+  function buildRelatedLinks(asset, publicCards) {
     var graphId = graphIdForAsset(asset);
     var node = PUBLIC_GRAPH_BY_ID[graphId];
     if (!node || !Array.isArray(node.related) || !node.related.length) return null;
     var nav = el("nav", "lib-related");
     nav.setAttribute("aria-label", "Related codex entries");
     node.related.forEach(function (relId) {
-      var link = el("a", "lib-related__link", relId.replace(/-/g, " "));
-      link.href = "#asset-" + relId;
-      nav.appendChild(link);
+      var title = relId.replace(/-/g, " ");
+      var target = publicCards.find(function (card) { return graphIdForAsset(card) === relId; });
+      if (target) {
+        var link = el("a", "lib-related__link", title);
+        link.href = "#asset-" + target.id;
+        nav.appendChild(link);
+      } else {
+        nav.appendChild(el("span", "lib-related__topic", title));
+      }
     });
     return nav;
   }
 
-  function buildCard(asset) {
+  function buildCard(asset, publicCards) {
     var card = el("article", "lib-card");
     card.id = "asset-" + asset.id;
     var discovery = discoveryForAsset(asset);
@@ -388,7 +394,7 @@
     var graphNode = PUBLIC_GRAPH_BY_ID[graphIdForAsset(asset)];
     var desc = graphNode && graphNode.body ? graphNode.body : asset.description;
     body.appendChild(el("p", "lib-card__desc", desc));
-    var related = buildRelatedLinks(asset);
+    var related = buildRelatedLinks(asset, publicCards);
     if (related) body.appendChild(related);
     card.appendChild(body);
 
@@ -407,6 +413,7 @@
 
   function render(root) {
     var frag = document.createDocumentFragment();
+    var publicCards = CODEX_LIBRARY.flatMap(function (category) { return category.assets; });
 
     // Quick category jump list for a browsable archive feel.
     var nav = el("nav", "lib-jump");
@@ -430,7 +437,7 @@
 
       var grid = el("div", "lib-grid");
       cat.assets.forEach(function (asset) {
-        grid.appendChild(buildCard(asset));
+        grid.appendChild(buildCard(asset, publicCards));
       });
       section.appendChild(grid);
 
@@ -511,6 +518,8 @@
     loadPublicGraph().then(function (nodes) {
       mergePublicGraph(nodes);
       render(root);
+      var entry = document.getElementById(location.hash.slice(1));
+      if (entry && root.contains(entry)) entry.scrollIntoView();
     });
   }
 

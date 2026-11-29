@@ -4,19 +4,38 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#050910" />
+    <meta name="theme-color" content="#14110E" />
+    <link rel="icon" href="assets/rookguard-v1/favicon.ico" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="assets/rookguard-v1/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/rookguard-v1/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <title>The Coin Exchange — Akalynth</title>
     <meta name="description" content="Browse Akalynth's small server-backed catalog with authoritative earned-gold pricing and settlement." />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="Akalynth" /><meta property="og:title" content="The Coin Exchange — Akalynth" /><meta property="og:image" content="assets/akalynth/visuals/og/03-forgehold.og-1200x630.webp" />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Akalynth" /><meta property="og:title" content="The Coin Exchange — Akalynth" /><meta property="og:image" content="https://akalynth.com/assets/rookguard-v1/rune-workshop.webp" />
     <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/fonts.css" /><link rel="stylesheet" href="css/theme-dark.css" /><link rel="stylesheet" href="css/theme-android.css" />
+    <link rel="stylesheet" href="css/rookguard.css" />
   </head>
   <body class="theme-dark" data-page="shop">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" role="banner"><div class="header-inner">
-      <a class="brand" href="index.html#home"><span class="brand-mark" aria-hidden="true">&#9670;</span><span class="brand-text"><span class="brand-name">Akalynth</span><span class="brand-tag">High City awaits</span></span></a>
-      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" /><label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-      <nav class="top-nav" aria-label="Primary"><ul><li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li><li><a class="tab-btn" href="houses.html" data-nav="houses">Houses</a></li><li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li><li><a class="tab-btn is-active" href="shop.html" data-nav="shop" aria-current="page">Shop</a></li><li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li><li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li><li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li></ul></nav>
-      <div class="header-actions"><details class="account-control"><summary id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters">Characters</a><a href="account.html">Account</a><a href="download.html">Download</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details><a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v12.apk" download>DOWNLOAD ANDROID APK</a></div>
+      <a class="brand" href="index.html#home" aria-label="Akalynth home">
+          <img src="assets/rookguard-v1/logo-nav.webp" width="856" height="277" alt="Akalynth" />
+        </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" aria-controls="primary-navigation" /><label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="top-nav" id="primary-navigation" aria-label="Primary">
+          <ul>
+            <li><a class="tab-btn" href="index.html#world" data-nav="world">High City</a></li>
+            <li><a class="tab-btn" href="houses.html" data-nav="houses">Housing</a></li>
+            <li><a class="tab-btn" href="market.html" data-nav="market">Market</a></li>
+            <li><a class="tab-btn is-active" href="shop.html" data-nav="shop" aria-current="page">Shop</a></li>
+            <li><a class="tab-btn" href="community.html" data-nav="community">Community</a></li>
+            <li><a class="tab-btn" href="chronicle.html" data-nav="chronicle">Chronicle</a></li>
+            <li><a class="tab-btn" href="library.html" data-nav="library">Library</a></li>
+            <li><a class="tab-btn" href="support.html" data-nav="support">Support</a></li>
+          </ul>
+        </nav>
+      <div class="header-actions"><details class="account-control"><summary id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters">Characters</a><a href="account.html">Account</a><a href="download.html">Download</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details><a class="btn btn-gold nav-dl" data-android-download href="/download/akalynth-beta-v17.apk" download>Download APK</a></div>
     </div></header>
 
     <div class="layout">
@@ -27,9 +46,19 @@
       </aside>
 
       <main class="content" id="main" tabindex="-1">
-        <p class="hero-kicker ak-badge ak-badge--inline">HIGH CITY MERCHANTS</p>
-        <h1 class="page-title">The Coin Exchange</h1>
-        <article class="parchment"><p class="lede">A small server-backed catalog for earned gold.</p><p>The server supplies every product, description, and price. A purchase requires a signed-in account, its selected character, a valid security token, and server acceptance.</p></article>
+        <header class="rg-page-hero" aria-labelledby="shop-title">
+          <div class="rg-page-copy">
+            <h1 class="page-title" id="shop-title">The Coin Exchange</h1>
+            <p class="rg-page-lede">Spend earned gold from your selected character. The catalog below shows the items and prices offered by the server.</p>
+          </div>
+          <figure class="rg-page-art">
+            <img src="assets/rookguard-v1/rune-workshop-640.webp"
+                 srcset="assets/rookguard-v1/rune-workshop-640.webp 640w, assets/rookguard-v1/rune-workshop-960.webp 960w, assets/rookguard-v1/rune-workshop.webp 1600w"
+                 sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 480px"
+                 width="1600" height="1000" alt="A chandler and a crowned golden terminal stand over a table of carved stones." decoding="async" />
+            <figcaption>The chandler’s workshop · Concept art</figcaption>
+          </figure>
+        </header>
         <div class="surface-status" id="shop-status" role="status" aria-live="polite">Loading the server catalog…</div>
         <div class="shop-grid" id="shop-grid" aria-live="polite"></div>
         <aside class="cart-panel parchment" aria-label="Purchase status"><h2 class="section-title">Purchase status</h2><ul class="cart-items" id="cart-items"><li class="cart-empty">No purchase submitted.</li></ul><div class="cart-foot"><span class="cart-foot-label">Authority</span><span class="cart-foot-total" id="purchase-authority">Server</span></div></aside>
