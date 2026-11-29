@@ -2,9 +2,9 @@
 
 This repository contains the public static Akalynth website and portal frontend.
 
-It is an Android-only companion site for Akalynth's High City surface:
+The site introduces Rookguard to Android players and provides account, housing, shop and lore pages.
 
-- `index.html` public landing and High City presentation
+- `index.html` Rookguard introduction, account creation and Android download, with the High City guide at `#world`
 - `download.html` canonical Android APK and checksum instructions
 - `beta.html` compatibility redirect to the Android download page
 - `houses.html` public High City housing explainer

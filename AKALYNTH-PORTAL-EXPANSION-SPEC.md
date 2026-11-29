@@ -76,11 +76,10 @@ CONNECTED`.
 
 ### Visual authority
 
-The accepted Claude handoff is a visual and interaction reference, not runtime
-authority. The implementation reuses the repository's existing High City art,
-self-hosted Cinzel and Inter fonts, dark panel language, 4px corners, and gold
-palette (`#e5b75c` and `#ffd982`) on `#050910`. The raw handoff archive is not a
-runtime dependency and is not committed.
+The landing page uses the Rookguard Gate concept illustration from
+`assets/rookguard-v1/`. The companion pages use the same collection for
+their illustrations and branding. The High City section and Library retain
+the city's existing art and lore plates.
 
 ## IMPLEMENTED
 
@@ -90,11 +89,13 @@ The companion portal provides these static destinations:
 
 | Destination | File or anchor | Live responsibility |
 | --- | --- | --- |
-| Home / High City | `index.html`, `index.html#world` | Android-focused world presentation and direct download path |
+| Home | `index.html` | Rookguard introduction, account creation and direct Android download |
+| High City | `index.html#world` | High City guide and illustrated lore |
 | Houses | `houses.html` | Housing explainer, separate from transactions |
 | House Market | `market.html` | Server-backed fixed-price primary and resale registry |
 | Coin Exchange | `shop.html` | Catalog-backed gold purchases and current wallet context |
-| Library | `library.html` | Existing public library surface |
+| Chronicle | `chronicle.html` | Chronicle of Ages plate and its Library entry |
+| Library | `library.html` | Public lore collection |
 | Characters | `account.html` | Account, roster, create, and select companion flows |
 | Community | `community.html` | Read-only boards and official seed threads |
 | Support | `support.html` | Self-service help and safe diagnostic-copy helper |
