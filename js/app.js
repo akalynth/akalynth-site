@@ -35,26 +35,21 @@
   var SELECTED_CHARACTER_STORE = "akalynth.selectedCharacter.v1";
   var VALID_WORLD_IDS = ["rookguard", "high_city"];
   var VALID_SEXES = ["male", "female"];
-  var VALID_OUTFIT_IDS = [
-    "male_wanderer",
-    "male_guard",
-    "male_mage",
-    "female_wanderer",
-    "female_guard",
-    "female_mage",
-  ];
+  // The account roster keeps the original asset IDs for saved appearances.
+  var OUTFIT_NAMES = {
+    rookguard_citizen: "Rookguard Tunic",
+    knight: "Gatehouse Plate",
+    cleric: "Chapel Vestments",
+    scout: "Trail Leathers",
+    wizard: "Starweave Robes",
+    wanderer: "Travel Clothes",
+    guard: "Watch Mail",
+    mage: "Inkweave Robes",
+  };
 
   var FALLBACK_WORLDS = [
     { world_id: "rookguard", name: "Rookguard", description: "The threshold keep where every journey begins." },
     { world_id: "high_city", name: "High City", description: "The city beyond the gate." },
-  ];
-  var FALLBACK_OUTFITS = [
-    { outfit_id: "male_wanderer", sex: "male", name: "Wanderer", sprite_id: "base_human_male_02" },
-    { outfit_id: "male_guard", sex: "male", name: "City Guard", sprite_id: "guard_city_02" },
-    { outfit_id: "male_mage", sex: "male", name: "Apprentice Mage", sprite_id: "mage_apprentice_02" },
-    { outfit_id: "female_wanderer", sex: "female", name: "Wanderer", sprite_id: "base_human_female_01" },
-    { outfit_id: "female_guard", sex: "female", name: "City Guard", sprite_id: "guard_city_female_01" },
-    { outfit_id: "female_mage", sex: "female", name: "Apprentice Mage", sprite_id: "mage_apprentice_female_01" },
   ];
   // Source-backed by the current High City map contract. The public market omits
   // owned, unlisted plots, so their public ledgers are queried by these stable
@@ -73,7 +68,6 @@
     characterCreationEnabled: true,
     selectedCharacterId: sessionStorage.getItem(SELECTED_CHARACTER_STORE) || "",
     worlds: FALLBACK_WORLDS.slice(),
-    outfits: FALLBACK_OUTFITS.slice(),
     shopItems: [],
     shopStatus: "loading",
     purchaseStatus: "",
@@ -229,14 +223,8 @@
   function validSex(sex) {
     return VALID_SEXES.indexOf(sex) !== -1;
   }
-  function validOutfitId(id) {
-    return VALID_OUTFIT_IDS.indexOf(id) !== -1;
-  }
   function validWorld(entry) {
     return !!(entry && validWorldId(entry.world_id) && typeof entry.name === "string");
-  }
-  function validOutfit(entry) {
-    return !!(entry && validOutfitId(entry.outfit_id) && validSex(entry.sex) && typeof entry.name === "string");
   }
   function validCharacter(entry) {
     return !!(
@@ -246,8 +234,7 @@
       typeof entry.name === "string" &&
       validWorldId(entry.world_id) &&
       validSex(entry.sex) &&
-      (validOutfitId(entry.outfit_id) ||
-        /^(male|female)_(rookguard_citizen|knight|cleric|scout|wizard)$/.test(entry.outfit_id))
+      outfitName(entry.outfit_id)
     );
   }
 
@@ -453,10 +440,8 @@
     return id || "-";
   }
   function outfitName(id) {
-    for (var i = 0; i < state.outfits.length; i++) {
-      if (state.outfits[i].outfit_id === id) return state.outfits[i].name;
-    }
-    return id || "-";
+    var match = typeof id === "string" && /^(?:male|female)_(.+)$/.exec(id);
+    return match && Object.prototype.hasOwnProperty.call(OUTFIT_NAMES, match[1]) ? OUTFIT_NAMES[match[1]] : "";
   }
 
   function loadCatalogs() {
@@ -465,10 +450,6 @@
       api("/v1/worlds").then(function (body) {
         var worlds = (body.worlds || []).filter(validWorld);
         if (worlds.length) state.worlds = worlds;
-      }).catch(function () {}),
-      api("/v1/outfits").then(function (body) {
-        var outfits = (body.outfits || []).filter(validOutfit);
-        if (outfits.length) state.outfits = outfits;
       }).catch(function () {}),
       api("/v1/shop/catalog").then(function (body) {
         if (!Array.isArray(body.items)) throw new Error("invalid_shop_catalog");
@@ -929,13 +910,13 @@
     }
     return (
       '<div class="portal-grid">' +
-      registerCard +
       '<article class="parchment"><p class="lede">Sign in</p>' +
       '<form class="account-form" id="login-form" novalidate>' +
       '<div class="field"><label for="login-identifier">Nickname or email</label><input type="text" id="login-identifier" name="identifier" autocomplete="username" required /></div>' +
       '<div class="field"><label for="login-password">Password</label><input type="password" id="login-password" name="password" autocomplete="current-password" required /></div>' +
       '<button class="btn btn-gold btn-block" type="submit">Sign in</button>' +
       "</form></article>" +
+      registerCard +
       '<article class="parchment"><p class="lede">Verify email</p>' +
       '<form class="account-form" id="verify-form" novalidate>' +
       '<div class="field"><label for="verify-token">Verification token</label><input type="text" id="verify-token" name="token" autocomplete="off" /></div>' +
@@ -957,7 +938,9 @@
   }
   function characterCardsHtml() {
     if (!state.characters.length) {
-      return '<p class="muted">No characters yet.</p>';
+      return state.characterCreationEnabled
+        ? '<p class="muted">No characters yet.</p>'
+        : '<p class="muted">This account service offers account management only.</p>';
     }
     return (
       '<div class="character-list">' +
@@ -987,21 +970,16 @@
     );
   }
   function createCharacterHtml() {
-    // Email verification is a later, non-blocking lane — characters can be created
-    // on an unverified or email-less (nickname-only) account.
     if (!state.account || !state.characterCreationEnabled) return "";
+    var hasCharacters = state.characters.length > 0;
     return (
-      '<article class="parchment"><p class="lede">Create character</p>' +
+      '<details class="parchment faq-card"' + (hasCharacters ? "" : " open") + '><summary>' +
+      (hasCharacters ? "Add another citizen" : "Create a citizen") + '</summary>' +
       '<form class="account-form" id="character-form" novalidate>' +
-      '<div class="field"><label for="char-name">Character name</label><input type="text" id="char-name" name="name" maxlength="20" autocomplete="off" required /></div>' +
-      '<div class="field"><label for="char-world">World</label><select id="char-world" name="world_id">' +
-      state.worlds.map(function (w) { return '<option value="' + escapeHtml(w.world_id) + '">' + escapeHtml(w.name) + "</option>"; }).join("") +
-      "</select></div>" +
-      '<div class="field"><label for="char-sex">Sex</label><select id="char-sex" name="sex"><option value="male">Male</option><option value="female">Female</option></select></div>' +
-      '<div class="field"><label for="char-outfit">Outfit</label><select id="char-outfit" name="outfit_id"></select></div>' +
-      '<button class="btn btn-gold btn-block" type="submit">Create character</button>' +
-      '<p class="muted small">World and outfit choices are limited to the source-backed catalog.</p>' +
-      "</form></article>"
+      '<p class="muted small">New characters begin in Rookguard wearing a Rookguard Tunic.</p>' +
+      '<div class="field"><label for="char-name">Character name</label><input type="text" id="char-name" name="name" minlength="3" maxlength="20" autocomplete="off" required /></div>' +
+      '<button class="btn btn-gold btn-block" type="submit">Create citizen</button>' +
+      "</form></details>"
     );
   }
   function dashboardHtml() {
@@ -1097,19 +1075,6 @@
         return state.betaCohort;
       });
   }
-  function outfitOptionsFor(sex) {
-    return state.outfits.filter(function (o) { return o.sex === sex; });
-  }
-  function syncOutfitSelect() {
-    var sexEl = $("#char-sex");
-    var outfitEl = $("#char-outfit");
-    if (!sexEl || !outfitEl) return;
-    outfitEl.innerHTML = outfitOptionsFor(sexEl.value)
-      .map(function (o) {
-        return '<option value="' + escapeHtml(o.outfit_id) + '">' + escapeHtml(o.name) + (o.sprite_id ? "" : " (art pending)") + "</option>";
-      })
-      .join("");
-  }
   function formData(form) {
     var data = {};
     Array.prototype.forEach.call(form.elements, function (el) {
@@ -1160,24 +1125,24 @@
   }
   function createAccountCharacter(data) {
     if (!state.characterCreationEnabled) return Promise.resolve(null);
-    if (!validWorldId(data.world_id) || !validSex(data.sex) || !validOutfitId(data.outfit_id)) {
-      setMessage("Select a valid world, sex, and outfit from the server catalog.", "error");
-      return Promise.resolve(null);
-    }
     var blocked = accountCharacterActionBlockedMessage();
     if (blocked) {
       setMessage(blocked, "error");
       return Promise.resolve(null);
     }
-    var createKey = typeof data.name === "string" ? data.name : "new";
-    if (!beginMutation("character-create", createKey)) return Promise.resolve(null);
-    return api("/v1/characters", { method: "POST", body: data })
+    var name = typeof data.name === "string" ? data.name.trim() : "";
+    if (!/^[A-Za-z][A-Za-z0-9_-]{2,19}$/.test(name)) {
+      setMessage("Use 3–20 letters, numbers, underscores or hyphens, starting with a letter.", "error");
+      return Promise.resolve(null);
+    }
+    if (!beginMutation("character-create", name)) return Promise.resolve(null);
+    return api("/v1/characters", { method: "POST", body: { name: name } })
       .then(function (body) {
         if (!body || body.ok !== true || !validCharacter(body.character) || typeof body.token !== "string" || !body.token) {
           throw new Error("Server returned an invalid character response.");
         }
         rememberSelectedCharacter(body.character.character_id);
-        state.message = "Character created. Continue in Akalynth on Android.";
+        state.message = "Your new citizen is ready in Rookguard. Continue on Android.";
         state.messageKind = "ok";
         return refreshPortal().then(function () {
           return body;
@@ -1188,7 +1153,7 @@
         return null;
       })
       .then(function (result) {
-        endMutation("character-create", createKey);
+        endMutation("character-create", name);
         return result;
       });
   }
@@ -1201,13 +1166,22 @@
         .then(function (body) {
           var msg;
           if (body.account && body.account.handle) {
-            msg = "Account created — nickname " + body.account.handle + ". Sign in to continue.";
+            msg = "Account created — nickname " + body.account.handle + ".";
+            msg += body.starter_ready === true
+              ? " Your first citizen is ready in Rookguard. Sign in on Android to play, or sign in here to trade."
+              : " Sign in to continue.";
             if (body.recovery === "none") msg += " No email set, so there is no password recovery.";
           } else {
             msg = body.message || "If the account can be registered, a verification link has been sent.";
           }
           if (body.dev_verification_token) msg += " Dev token: " + body.dev_verification_token;
+          state.accountView = "";
           setMessage(msg, "ok");
+          var identifier = $("#login-identifier");
+          if (identifier) {
+            identifier.value = register.elements.handle.value;
+            identifier.focus();
+          }
         })
         .catch(function (err) { setMessage(apiMessage(err), "error"); })
         .then(function () { unlockForm(register); });
@@ -1282,11 +1256,6 @@
       });
     });
 
-    var sex = $("#char-sex", root);
-    if (sex) {
-      sex.addEventListener("change", syncOutfitSelect);
-      syncOutfitSelect();
-    }
     var characterForm = $("#character-form", root);
     if (characterForm) characterForm.addEventListener("submit", function (e) {
       e.preventDefault();

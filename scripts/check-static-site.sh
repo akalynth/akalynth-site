@@ -106,7 +106,6 @@ for literal in \
   'api("/v1/accounts/login", { method: "POST"' \
   'api("/v1/accounts/verify-email", { method: "POST"' \
   'api("/v1/worlds").then' \
-  'api("/v1/outfits").then' \
   'api("/v1/characters").then' \
   'api("/v1/characters/select", { method: "POST"' \
   'api("/v1/characters", { method: "POST"' \
@@ -172,16 +171,16 @@ fi
 
 for literal in \
   'function validWorld(entry)' \
-  'function validOutfit(entry)' \
+  'function outfitName(id)' \
   'function validCharacter(entry)' \
   'state.characters = (chars.characters || []).filter(validCharacter);' \
   'worldName(c.world_id)' \
   'c.sex || "-"' \
-  'outfitName(c.outfit_id)' \
-  'name="world_id"' \
-  'name="sex"' \
-  'name="outfit_id"'; do
+  'outfitName(c.outfit_id)'; do
   require_literal "js/app.js" "$literal" "Account character portal field"
+done
+for literal in 'name="world_id"' 'name="sex"' 'name="outfit_id"'; do
+  forbid_literal "js/app.js" "$literal" "Citizen creation must use server defaults"
 done
 
 require_literal "js/app.js" 'data-shop-review="' "Server shop purchase review hook"
@@ -202,7 +201,7 @@ require_literal "js/app.js" 'selectAccountCharacter: selectAccountCharacter' "Si
 require_literal "js/app.js" 'createAccountCharacter: createAccountCharacter' "Site E2D character create test hook"
 require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "site e2d Android companion authority verifier passed" "Site E2D Android companion verifier success output"
 require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "site e2d character/gameplay verifier failed" "Site E2D character/gameplay verifier failure output"
-require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "assertRequest('/v1/characters', { name: 'CreatedSiteProof', world_id: 'high_city', sex: 'female', outfit_id: 'female_guard' });" "Site E2D character create request proof"
+require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "assertRequest('/v1/characters', { name: 'CreatedSiteProof' });" "Site E2D character create request proof"
 require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "assertRequest('/v1/characters/select', { character_id: 'char-site-e2d' });" "Site E2D character select request proof"
 require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "assertRequest('/v1/work/start', { character_id: 'char-site-e2d' });" "Site E2D work start request proof"
 require_literal "scripts/verify-site-e2d-character-gameplay.mjs" "assertRequest('/v1/work/tick', { character_id: 'char-site-e2d', contract_id: 'contract-site-e2d' });" "Site E2D work tick request proof"
@@ -480,7 +479,7 @@ lines = path.read_text(encoding="utf-8").splitlines()
 
 checks = [
     ("character select", 'api("/v1/characters/select", { method: "POST"', 10, "accountCharacterActionBlockedMessage"),
-    ("character create", 'api("/v1/characters", { method: "POST"', 10, "accountCharacterActionBlockedMessage"),
+    ("character create", 'api("/v1/characters", { method: "POST"', 13, "accountCharacterActionBlockedMessage"),
     ("shop purchase", 'api("/v1/shop/purchase", { method: "POST"', 12, "accountActionBlockedMessage"),
     ("work start", 'api("/v1/work/start", { method: "POST"', 12, "accountActionBlockedMessage"),
     ("work tick", 'api("/v1/work/tick", { method: "POST"', 16, "accountActionBlockedMessage"),

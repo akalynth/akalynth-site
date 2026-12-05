@@ -213,7 +213,7 @@
     var wrap = el("article", "parchment forum-signin");
     wrap.appendChild(el("p", "lede", lead));
     var p = el("p", null, "Posting will require a server-backed account character once forum authority exists. ");
-    var a = el("a", null, "Create your character"); a.href = "account.html";
+    var a = el("a", null, "Manage your account"); a.href = "account.html";
     p.appendChild(a);
     wrap.appendChild(p);
     return wrap;
@@ -369,7 +369,7 @@
     ]));
     root.appendChild(el("h1", "page-title", "Forum posting unavailable"));
     root.appendChild(el("p", "muted", "Posting to " + board.name + " requires future server-backed forum authority."));
-    root.appendChild(signInPrompt("Create a character now; posting opens only when the server forum API exists."));
+    root.appendChild(signInPrompt("You can manage your account while forum posting is in development."));
   }
 
   // ---- Router ---------------------------------------------------------------

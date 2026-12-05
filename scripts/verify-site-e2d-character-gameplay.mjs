@@ -177,9 +177,9 @@ function responseFor(request) {
       character: {
         character_id: 'char-created-site-e2d',
         name: request.body.name,
-        world_id: request.body.world_id,
-        sex: request.body.sex,
-        outfit_id: request.body.outfit_id,
+        world_id: 'rookguard',
+        sex: 'male',
+        outfit_id: 'male_rookguard_citizen',
       },
       token: 'play-created-site-e2d',
       expires_at: 1800000000000,
@@ -218,9 +218,6 @@ function responseFor(request) {
   }
   if (request.path === '/v1/worlds') {
     return { worlds: [{ world_id: 'high_city', name: 'High City' }, { world_id: 'rookguard', name: 'Rookguard' }] };
-  }
-  if (request.path === '/v1/outfits') {
-    return { outfits: [{ outfit_id: 'female_guard', sex: 'female', name: 'City Guard' }] };
   }
   if (request.path === '/v1/shop/catalog') {
     if (shopCatalogMode === 'invalid') return { items: [{ shop_key: 'broken' }] };
@@ -296,6 +293,9 @@ function assertRequest(path, expectedBody) {
   if (!request) fail(`missing POST ${path}`);
   if (request.credentials !== 'include') fail(`${path} must include account session cookies`);
   if (request.csrf !== 'csrf-site-e2d') fail(`${path} must carry CSRF header`);
+  if (Object.keys(request.body || {}).sort().join(',') !== Object.keys(expectedBody).sort().join(',')) {
+    fail(`${path} sent unexpected fields`);
+  }
   for (const [key, value] of Object.entries(expectedBody)) {
     if (!request.body || request.body[key] !== value) {
       fail(`${path} body ${key} expected ${value}, got ${request.body && request.body[key]}`);
@@ -334,12 +334,7 @@ function validCharacter() {
 }
 
 function validCreateBody() {
-  return {
-    name: 'CreatedSiteProof',
-    world_id: 'high_city',
-    sex: 'female',
-    outfit_id: 'female_guard',
-  };
+  return { name: 'CreatedSiteProof' };
 }
 
 vm.runInNewContext(appSource, context, { filename: 'js/app.js' });
@@ -607,8 +602,32 @@ if (hooks.dashboardHtml().includes('id="character-form"')) fail('account-only da
 await assertNoNewRequests('account-only character creation', () => hooks.createAccountCharacter(validCreateBody()));
 rosterCapabilities = {};
 await hooks.loadAccountState();
-if (!hooks.dashboardHtml().includes('id="character-form"')) fail('full-game dashboard lost character creation');
-await hooks.createAccountCharacter(validCreateBody());
+const returningRoster = hooks.dashboardHtml();
+if (!returningRoster.includes('id="character-form"') || !returningRoster.includes('Add another citizen')) {
+  fail('full-game dashboard lost optional additional citizen creation');
+}
+if (returningRoster.includes('<select') || !returningRoster.includes('Watch Mail') || !returningRoster.includes('High City')) {
+  fail('returning roster must preserve the saved appearance and world without start selectors');
+}
+const priorRoster = hooks.state.characters;
+for (const [asset, label] of Object.entries({
+  rookguard_citizen: 'Rookguard Tunic', knight: 'Gatehouse Plate', cleric: 'Chapel Vestments',
+  scout: 'Trail Leathers', wizard: 'Starweave Robes', wanderer: 'Travel Clothes',
+  guard: 'Watch Mail', mage: 'Inkweave Robes',
+})) {
+  for (const sex of ['male', 'female']) {
+    hooks.state.characters = [{ ...validCharacter(), sex, outfit_id: sex + '_' + asset }];
+    if (!hooks.dashboardHtml().includes('<dd>' + label + '</dd>')) fail('missing saved appearance label: ' + asset);
+  }
+}
+hooks.state.characters = priorRoster;
+await assertNoNewRequests('invalid citizen name', () => hooks.createAccountCharacter({ name: '!!' }));
+const createdCitizen = await hooks.createAccountCharacter({
+  ...validCreateBody(), world_id: 'high_city', sex: 'female', outfit_id: 'female_guard',
+});
+if (createdCitizen?.character.world_id !== 'rookguard' || createdCitizen?.character.outfit_id !== 'male_rookguard_citizen') {
+  fail('additional citizen must use the authoritative Rookguard starting appearance');
+}
 hooks.state.characters = [validCharacter()];
 hooks.rememberSelectedCharacter('char-site-e2d');
 await hooks.selectAccountCharacter('char-site-e2d');
@@ -632,7 +651,7 @@ if (!listedHouse || listedHouse.status !== 'listed' || !hooks.houseActionsHtml(l
   fail('an accepted listing must refresh to the server-listed state and expose unlist');
 }
 
-assertRequest('/v1/characters', { name: 'CreatedSiteProof', world_id: 'high_city', sex: 'female', outfit_id: 'female_guard' });
+assertRequest('/v1/characters', { name: 'CreatedSiteProof' });
 assertRequest('/v1/characters/select', { character_id: 'char-site-e2d' });
 assertRequest('/v1/work/start', { character_id: 'char-site-e2d' });
 assertRequest('/v1/work/tick', { character_id: 'char-site-e2d', contract_id: 'contract-site-e2d' });
