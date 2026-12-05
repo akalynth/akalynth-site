@@ -15,18 +15,18 @@
       : /(^|\.)(beta|staging|sim)\.akalynth\.com$/.test(location.hostname)
         ? location.origin // lane sites talk to their own same-origin /v1 (proxied to the lane server)
         : "https://" + "api." + "akalynth.com");
-  var DOWNLOAD_URL = "/download/akalynth-beta-v17.apk";
+  var DOWNLOAD_URL = "/download/akalynth-beta-v20.apk";
   var ANDROID_RELEASE_FALLBACK = {
     ok: true,
     lane: "prod",
-    version_code: 2026112902,
-    version_name: "0.1.23-prod-v17",
+    version_code: 2026120403,
+    version_name: "0.1.26-prod-v20",
     apk_url: DOWNLOAD_URL,
-    apk_sha256: "27b96c3e891e291c1b9589ea0913e69d4881c1e69fc5b1a15a4a9ae53568953f",
-    size_bytes: 41760808,
-    required: false,
-    published_at: "2026-11-29T05:40:35Z",
-    source_commit: "55f420ae250fb05de8b814803facb26b9e42a6fb",
+    apk_sha256: "eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b",
+    size_bytes: 43091552,
+    required: true,
+    published_at: "2026-12-04T22:17:13Z",
+    source_commit: "151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68",
     ui_contract: "hud-v2-four-way",
     signing_certificate_sha256: "47716d7964aba535224ec336ead9c3499ab1f5bac5b485fa59ec9fd08d7c4980",
   };
