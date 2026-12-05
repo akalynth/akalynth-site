@@ -3,9 +3,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
-import re, sys, colorsys
+import re, sys, colorsys, subprocess
 root = Path(__file__).resolve().parent.parent
-pages = 'index play world market chronicle media devlog support account download press privacy community'.split()
+pages = 'index play world market chronicle media devlog support account download community'.split()
 stubs = {'houses':'world.html#houses','shop':'market.html#exchange','library':'chronicle.html#library','wallpapers':'media.html#wallpapers'}
 errors = []
 class Parser(HTMLParser):
@@ -22,15 +22,24 @@ class Parser(HTMLParser):
 # IDs created by the protected runtime scripts may be listed here when linked.
 # No runtime-only fragment targets are currently used by these pages.
 runtime_ids = {}
+try:
+ tracked = [root / p for p in subprocess.check_output(['git','ls-files','-z'], cwd=root).decode().split('\0') if p]
+except (OSError, subprocess.CalledProcessError):
+ tracked = [p for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts]
+for p in tracked:
+ if p.is_file() and p.suffix != '.md' and not p.relative_to(root).parts[0] in ('docs','scripts') and b'TO CONFIRM' in p.read_bytes(): errors.append(f'{p.relative_to(root)}: TO CONFIRM')
 for name in pages + list(stubs) + ['beta','forum','register','forgot']:
  p=root/(name+'.html'); text=p.read_text(); parser=Parser(); parser.feed(text)
  if name in pages and (parser.h1!=1 or not parser.lang or not parser.skip or not parser.css): errors.append(f'{name}: missing h1, lang, skip link or stylesheet')
  if 'PROPOSED / DRAFT redesign prototype · not live' in text: errors.append(f'{name}: draft ribbon')
+for p in sorted(p for p in tracked if p.parent == root and p.suffix == '.html' and p.is_file()):
+ name=p.stem; parser=Parser(); parser.feed(p.read_text())
  for ref in parser.refs:
   u=urlparse(ref)
   if u.scheme or u.netloc or u.path.startswith('/download/'): continue
-  target=(p.parent / unquote(u.path.lstrip('/'))) if u.path else p
-  if not target.exists():
+  target=((root if u.path.startswith('/') else p.parent) / unquote(u.path.lstrip('/'))) if u.path else p
+  if target.is_dir(): target=target/'index.html'
+  if not target.is_file():
    errors.append(f'{name}: missing {ref}'); continue
   if u.fragment and target.is_file() and target.suffix == '.html':
    dest=Parser(); dest.feed(target.read_text())

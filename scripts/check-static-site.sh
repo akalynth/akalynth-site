@@ -11,8 +11,6 @@ required_pages=(
   chronicle.html
   media.html
   devlog.html
-  press.html
-  privacy.html
   download.html
   houses.html
   market.html
