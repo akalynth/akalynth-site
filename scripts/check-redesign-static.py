@@ -93,10 +93,10 @@ support_fallback = fallback_values((root/'js/support.js').read_text(), r'window\
 for key in fallback_keys:
  if key in app_fallback and key in support_fallback and app_fallback[key] != support_fallback[key]:
   errors.append(f'release fallback mismatch: {key}')
-for fact in ['0.1.26-prod-v20','2026120403','eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b','151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68','47716d7964aba535224ec336ead9c3499ab1f5bac5b485fa59ec9fd08d7c4980']:
+for fact in ['0.1.31-prod-v25','2026120505','2f178ec57db5f991dc0a4fbe7d3fe1f993868cdeac1aebd7a31c55526974a5af','7ffc96f78bcd2117956eed0819f3f3081a492708','47716d7964aba535224ec336ead9c3499ab1f5bac5b485fa59ec9fd08d7c4980']:
  if fact not in app or fact not in download: errors.append('release fact mismatch: '+fact)
-if 'size_bytes: 43091552' not in app or 'data-android-size>41.1 MiB' not in download: errors.append('release size mismatch')
-if '/download/akalynth-beta-v20.apk.sha256' not in support: errors.append('support checksum missing')
+if 'size_bytes: 43762586' not in app or 'data-android-size>41.7 MiB' not in download: errors.append('release size mismatch')
+if '/download/akalynth-beta-v25.apk.sha256' not in support: errors.append('support checksum missing')
 if errors:
  print('\n'.join(errors), file=sys.stderr); sys.exit(1)
 print('Offline redesign checks passed.')
