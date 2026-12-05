@@ -90,3 +90,9 @@ Android artifact lane.
 ## License
 
 See `LICENSE`.
+
+### Redesign v1
+
+The static redesign has thirteen pages: home, play, world, market, chronicle, media, devlog, support, account, download, press, privacy and community. The former houses, shop, library and wallpapers paths redirect to their new sections; the existing account, download and community compatibility redirects remain. Pixel art and screenshots live under `assets/art`, `assets/outfits` and `assets/shots`. Pixelify Sans is in `assets/font`, alongside its OFL license. Run `scripts/check-static-site.sh` for static checks and `scripts/verify-account-character-site.sh` for the complete account and character verification.
+
+The offline `python3 scripts/check-redesign-static.py` check also validates internal file and fragment targets, linked stylesheet colors, page structure, release facts, redirects, image sizes, and the font license. Run `node --check js/site.js` to check the shared enhancement script syntax.

@@ -6,6 +6,13 @@ cd "$repo_root"
 
 required_pages=(
   index.html
+  play.html
+  world.html
+  chronicle.html
+  media.html
+  devlog.html
+  press.html
+  privacy.html
   download.html
   houses.html
   market.html
@@ -119,12 +126,12 @@ for literal in \
 done
 
 require_literal "account.html" 'id="account-portal-root"' "Account character portal hook"
-require_literal "download.html" 'href="/download/akalynth-beta-v12.apk"' "Immutable direct Android v12 download"
-require_literal "download.html" 'href="/download/akalynth-beta-v12.apk.sha256"' "Immutable direct Android v12 checksum"
+require_literal "download.html" 'href="/download/akalynth-beta-v20.apk"' "Immutable direct Android v20 download"
+require_literal "download.html" 'href="/download/akalynth-beta-v20.apk.sha256"' "Immutable direct Android v20 checksum"
 require_literal "download.html" 'data-android-release-inspector' "Public Android release inspector"
 require_literal "download.html" 'data-android-source' "Android source provenance field"
 require_literal "download.html" 'data-android-signer' "Android signing-certificate field"
-require_literal "support.html" 'href="/download/akalynth-beta-v12.apk.sha256"' "Support checksum guidance"
+require_literal "support.html" 'href="/download/akalynth-beta-v20.apk.sha256"' "Support checksum guidance"
 require_literal "beta.html" '<meta http-equiv="refresh" content="0; url=download.html" />' "Legacy download compatibility redirect"
 require_literal "beta.html" '<link rel="canonical" href="https://akalynth.com/download.html" />' "Legacy download canonical target"
 require_literal "forum.html" 'location.replace("community.html" + location.search + location.hash);' "Legacy forum compatibility redirect"
@@ -180,10 +187,10 @@ for literal in \
 done
 
 require_literal "js/app.js" 'data-shop-review="' "Server shop purchase review hook"
-require_literal "shop.html" 'id="purchase-authority"' "Direct server shop status hook"
-require_literal "shop.html" 'id="shop-confirm-dialog"' "Server shop purchase review dialog"
-require_literal "shop.html" 'id="shop-confirm-balance"' "Shop available-gold review field"
-require_literal "shop.html" 'id="shop-confirm-result"' "Shop resulting-balance review field"
+require_literal "market.html" 'id="purchase-authority"' "Direct server shop status hook"
+require_literal "market.html" 'id="shop-confirm-dialog"' "Server shop purchase review dialog"
+require_literal "market.html" 'id="shop-confirm-balance"' "Shop available-gold review field"
+require_literal "market.html" 'id="shop-confirm-result"' "Shop resulting-balance review field"
 require_literal "js/app.js" 'state.goldBalance = typeof body.balance_gold === "number" ? body.balance_gold : null;' "Server-backed wallet balance load"
 require_literal "js/app.js" 'setText("#holdings-gold", state.goldBalance == null ? "server" : fmt(state.goldBalance));' "Server-backed wallet balance render"
 require_literal "js/app.js" 'if (typeof body.balance_gold === "number") state.goldBalance = body.balance_gold;' "Server-backed mutation balance refresh"
@@ -306,11 +313,11 @@ require_literal "js/app.js" 'var price = input ? Number(input.value) : NaN;' "Li
 forbid_literal "js/app.js" '$("#house-error-" + id)' "Property ID CSS-selector interpolation"
 forbid_literal "js/app.js" 'var price = input ? parseInt(input.value, 10) : NaN;' "Truncating listing-price parser"
 
-require_literal "shop.html" 'High City Patron Pack' "Patron proposal title"
-require_literal "shop.html" 'DESIGN PROPOSAL' "Patron proposal classification"
-require_literal "shop.html" 'NOT YET AVAILABLE' "Patron non-live state"
-require_literal "shop.html" 'PRICE NOT SET' "Patron unknown-price state"
-forbid_literal "shop.html" 'data-checkout' "Patron checkout action"
+require_literal "market.html" 'High City Patron Pack' "Patron proposal title"
+require_literal "market.html" 'DESIGN PROPOSAL' "Patron proposal classification"
+require_literal "market.html" 'NOT YET AVAILABLE' "Patron non-live state"
+require_literal "market.html" 'PRICE NOT SET' "Patron unknown-price state"
+forbid_literal "market.html" 'data-checkout' "Patron checkout action"
 
 require_literal "community.html" '<strong>READ ONLY.</strong>' "Community read-only state"
 require_literal "community.html" 'id="forum-root"' "Community board hook"
@@ -340,7 +347,7 @@ for literal in 'fetch(' 'XMLHttpRequest' 'WebSocket' 'sendBeacon' 'indexedDB' 'd
   forbid_literal "js/support.js" "$literal" "Support diagnostic secret/network access"
 done
 
-require_literal "js/app.js" 'var DOWNLOAD_URL = "/download/akalynth-beta-v12.apk";' "Canonical Android download target"
+require_literal "js/app.js" 'var DOWNLOAD_URL = "/download/akalynth-beta-v20.apk";' "Canonical Android download target"
 require_literal "js/app.js" 'fetch(API_BASE + "/v1/client/android-update?lane=prod"' "Authoritative prod Android release lookup"
 require_literal "js/app.js" 'credentials: "omit"' "Credential-free public release lookup"
 require_literal "js/app.js" 'apk.hostname !== "akalynth.com"' "Android release URL authority validation"
@@ -360,7 +367,7 @@ from urllib.parse import urlparse
 
 root = Path(sys.argv[1]).resolve()
 pages = [Path(value) for value in sys.argv[2:]]
-canonical_apk = "/download/akalynth-beta-v12.apk"
+canonical_apk = "/download/akalynth-beta-v20.apk"
 canonical_checksum = canonical_apk + ".sha256"
 errors = []
 
@@ -406,8 +413,8 @@ for page in pages:
     if re.search(r"f[ -]?droid", source, re.IGNORECASE):
         errors.append(f"{page}: F-Droid distribution reference is forbidden")
     visible = " ".join(parser.visible)
-    visible = visible.replace("akalynth-beta-v12.apk.sha256", "")
-    visible = visible.replace("akalynth-beta-v12.apk", "")
+    visible = visible.replace("akalynth-beta-v20.apk.sha256", "")
+    visible = visible.replace("akalynth-beta-v20.apk", "")
     match = stage_re.search(visible)
     if match:
         errors.append(f"{page}: visible release-stage wording is forbidden: {match.group(0)!r}")
@@ -653,5 +660,7 @@ if errors:
 
 print("Local static link check passed.")
 PY
+
+python3 scripts/check-redesign-static.py
 
 printf 'Static site smoke test passed.\n'

@@ -1,0 +1,28 @@
+/* Server-backed portal and review controls. */
+.account-control{position:relative}.account-control summary,.account-menu a,.account-menu button{min-height:48px;display:flex;align-items:center;padding:.6rem;color:var(--ivory,#f2e9d6);cursor:pointer}.account-menu{position:absolute;z-index:20;background:#171817;border:1px solid #b89b62;min-width:12rem}.account-menu a,.account-menu button{width:100%}.parchment,.surface-status,.confirm-card{background:#1b1c1a;border:1px solid #81704f;padding:1.25rem;margin:1rem 0;color:#f2e9d6}.surface-status{border-left:4px solid #b89b62}.houses-grid,.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}.house-card,.shop-card{border:1px solid #81704f;padding:1rem}.btn-gold{background:#b89b62;color:#111}.btn-ghost{background:transparent;color:#f2e9d6;border:1px solid #b89b62}.btn-block{width:100%}input,select,textarea,button,summary{min-height:48px}input,select,textarea{background:#111;color:#f2e9d6;border:1px solid #b89b62;padding:.7rem;max-width:100%}label{display:block;margin-top:.8rem}dialog{max-width:min(95vw,40rem);max-height:90vh;overflow:auto;background:#171817;color:#f2e9d6;border:1px solid #b89b62}dialog::backdrop{background:rgba(0,0,0,.8)}code{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e6d5aa;outline-offset:3px}
+
+/* Shared account control and server-rendered surfaces */
+.hdr-cta .btn-secondary{display:none}
+.account-control{flex:none}
+.account-control summary{white-space:nowrap;list-style:none;border:2px solid var(--brass);padding:0 1rem;font:600 var(--fs-3)/1 var(--font-pixel);justify-content:center}
+.account-control summary::-webkit-details-marker{display:none}
+.account-menu{right:0;top:100%;padding:.4rem;box-shadow:var(--shadow)}
+.account-menu a,.account-menu button{padding:.75rem;text-align:left;text-decoration:none;background:transparent;border:0;color:var(--ivory);font:inherit}
+.account-menu a:hover,.account-menu button:hover{background:var(--iron-3)}
+.account-menu [hidden]{display:none}
+@media(max-width:1099px){.nav .account-control{margin:0 var(--s-4) var(--s-4)}.nav .account-menu{position:static;box-shadow:none}.nav .account-menu a{font:inherit;padding:.75rem;border:0;min-height:48px}}
+.portal-grid{display:grid;gap:var(--s-4);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.portal-grid .parchment{margin:0}.account-form{display:grid;gap:var(--s-3)}.account-form .field label{margin:0 0 .4rem}.account-form input,.account-form select,.account-form textarea{width:100%}.account-form > label{margin:0}.account-form .btn{justify-content:center}
+.parchment{background:var(--iron);border:var(--frame) solid var(--iron-3);box-shadow:var(--shadow);padding:var(--s-5)}
+.support-layout{align-items:start}.faq-grid{display:grid;gap:var(--s-3)}.faq-card{margin:0}.faq-card summary{cursor:pointer;font:600 var(--fs-4)/1.4 var(--font-pixel);display:list-item;padding:.5rem 0}.diagnostic-card{border-color:var(--brass);margin-top:0}
+.forum-board-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.forum-board-row,.forum-thread-row,.post{background:var(--iron);border:var(--frame) solid var(--iron-3);padding:var(--s-4);margin-bottom:var(--s-3)}
+.forum-board-name,.thread-title,.forum-crumbs a,.forum-signin a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--font-pixel);font-weight:600}
+.forum-board-desc{margin:.25rem 0 1rem}.forum-board-meta,.thread-meta,.forum-thread-side,.post-time,.sig-role{color:var(--ivory-dim);font-size:var(--fs-1)}
+.forum-thread-list,.forum-posts{display:grid;gap:var(--s-3)}.forum-thread-row,.post{margin:0}.forum-pill{display:inline-block;border:1px solid var(--brass);padding:.2rem .5rem;margin-right:.4rem}.post-sig{display:flex;gap:1rem;align-items:baseline}.post-body{white-space:pre-wrap}.community-conduct{margin-top:var(--s-6)}
+.summary-list{display:grid;gap:var(--s-3)}.summary-list div{display:grid;grid-template-columns:minmax(8rem,auto) minmax(0,1fr);gap:var(--s-3)}.summary-list dt{color:var(--brass);font-family:var(--font-pixel)}.summary-list dd{margin:0;min-width:0;overflow-wrap:anywhere}.verify-command{display:block;background:var(--iron);border:1px solid var(--iron-3);padding:var(--s-4)}.release-record{margin-top:var(--s-5)}
+#market-status,#shop-status{border-left:var(--frame) solid var(--plum-hi);background:var(--charcoal);padding:var(--s-4)}
+[data-page=market] .tabs{margin-top:var(--s-6)}
+@media(max-width:699px){.portal-grid,.forum-board-list{grid-template-columns:1fr}.summary-list div{grid-template-columns:1fr;gap:.2rem}}
+.tabs a.tab{display:inline-flex;align-items:center;text-decoration:none}.tab[aria-current=page]{background:var(--iron-2);color:var(--ivory);border-color:var(--brass)}
+.dl-card--primary{border-color:var(--brass)}
