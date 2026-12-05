@@ -7,8 +7,13 @@
   var copy = document.getElementById("copy-diagnostics");
   if (!form || !output || !status || !copy) return;
   var release = window.AKALYNTH_ANDROID_RELEASE || {
-    version_name: "0.1.23-prod-v17",
-    version_code: 2026112902,
+    version_code: 2026120403,
+    version_name: "0.1.26-prod-v20",
+    apk_sha256: "eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b",
+    size_bytes: 43091552,
+    required: true,
+    published_at: "2026-12-04T22:17:13Z",
+    source_commit: "151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68",
   };
 
   function safeValue(name) {

@@ -65,6 +65,25 @@ for name in ['hero-wide.webp','hero-tall.webp']:
  if (root/'assets/art'/name).stat().st_size>=60000: errors.append(f'{name}: too large')
 if not (root/'assets/font/OFL.txt').is_file(): errors.append('font license missing')
 app=(root/'js/app.js').read_text(); download=(root/'download.html').read_text(); support=(root/'support.html').read_text()
+fallback_keys = ['version_name', 'version_code', 'size_bytes', 'published_at', 'apk_sha256', 'source_commit', 'required']
+def fallback_values(text, pattern, name):
+ match = re.search(pattern, text, re.DOTALL)
+ if not match:
+  errors.append(f'{name}: release fallback object missing')
+  return {}
+ values = {}
+ for key in fallback_keys:
+  entries = re.findall(r'\b' + re.escape(key) + r'\s*:\s*([^,\n}]+)', match.group(1))
+  if len(entries) != 1 or not re.fullmatch(r'"[^"\n]*"|\d+|true|false', entries[0].strip()):
+   errors.append(f'{name}: missing or invalid fallback key {key}')
+  else:
+   values[key] = entries[0].strip()
+ return values
+app_fallback = fallback_values(app, r'\bANDROID_RELEASE_FALLBACK\s*=\s*\{(.*?)\}', 'js/app.js')
+support_fallback = fallback_values((root/'js/support.js').read_text(), r'window\.AKALYNTH_ANDROID_RELEASE\s*\|\|\s*\{(.*?)\}', 'js/support.js')
+for key in fallback_keys:
+ if key in app_fallback and key in support_fallback and app_fallback[key] != support_fallback[key]:
+  errors.append(f'release fallback mismatch: {key}')
 for fact in ['0.1.26-prod-v20','2026120403','eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b','151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68','47716d7964aba535224ec336ead9c3499ab1f5bac5b485fa59ec9fd08d7c4980']:
  if fact not in app or fact not in download: errors.append('release fact mismatch: '+fact)
 if 'size_bytes: 43091552' not in app or 'data-android-size>41.1 MiB' not in download: errors.append('release size mismatch')
