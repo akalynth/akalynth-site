@@ -29,3 +29,29 @@
 
 /* The status already reports the market failure; hide its duplicate grid placeholder. */
 #market-status[data-kind="error"] + #houses-grid > .parchment:only-child{display:none}
+/* Player item exchange. */
+.wellmarket-heading,.wellmarket-row,.wellmarket-gold {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--s-3);
+}
+.wellmarket-heading p,.wellmarket-grid p { margin:var(--s-2) 0; }
+.wellmarket-grid {
+  display:grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap:var(--s-5);
+  align-items:start;
+}
+.wellmarket-grid h4 { margin:var(--s-5) 0 var(--s-2); }
+.wellmarket-row,.wellmarket-gold { padding:var(--s-3) 0; border-top:1px solid var(--line); }
+.wellmarket-row .small { display:block; color:var(--ivory-dim); }
+.wellmarket-gold { margin:var(--s-4) 0 0; font-weight:600; }
+.wellmarket-gold dd { margin:0; color:var(--brass-hi); }
+.wellmarket-grid table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; }
+.wellmarket-grid td,.wellmarket-grid th { padding:.55rem .25rem; border-bottom:1px solid var(--iron-3); overflow-wrap:anywhere; }
+.wellmarket-grid th { color:var(--ivory-dim); font-size:var(--fs-1); }
+@media(max-width:699px){.wellmarket-grid{grid-template-columns:1fr}}
+#wellmarket [hidden] { display:none; }
+#wellmarket button:disabled { opacity:.55; cursor:not-allowed; }

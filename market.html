@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market — House Registry & Coin Exchange — Akalynth</title><meta name="description" content="Browse High City plots and spend earned gold."><meta name="theme-color" content="#0B0C0B"><link rel="icon" type="image/png" href="assets/art/favicon-32.png">
-<meta property="og:title" content="Market — House Registry & Coin Exchange — Akalynth"><meta property="og:description" content="Browse High City plots and spend earned gold."><meta property="og:image" content="assets/art/hero-wide.webp">
+<title>Market — Rookguard Wellmarket — Akalynth</title><meta name="description" content="Trade character items for gold and browse High City plots."><meta name="theme-color" content="#0B0C0B"><link rel="icon" type="image/png" href="assets/art/favicon-32.png">
+<meta property="og:title" content="Market — Rookguard Wellmarket — Akalynth"><meta property="og:description" content="Trade character items for gold and browse High City plots."><meta property="og:image" content="assets/art/hero-wide.webp">
 <link rel="preload" href="assets/font/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/portal.css"></head>
 <body data-page="market"><a class="skip" href="#main">Skip to content</a>
@@ -9,8 +9,57 @@
 <button class="btn burger" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
 <nav class="nav" id="nav" aria-label="Primary"><ul><li><a href="play.html">How to play</a></li><li><a href="world.html">World</a></li><li><a href="market.html" aria-current=page>Market</a></li><li><a href="chronicle.html">Chronicle</a></li><li><a href="media.html">Media</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="support.html">Support</a></li><li class="only-m"><a href="account.html">Account</a></li></ul></nav>
 <div class="hdr-cta"><details class="account-control"><summary id="account-summary">SIGN IN</summary><nav class="account-menu" aria-label="Account"><a href="account.html#characters">Characters</a><a href="account.html">Account</a><button id="chrome-signout" type="button" hidden>Sign out</button></nav></details><a class="btn btn-secondary" href="account.html">Account</a><a class="btn" data-android-download href="/download/akalynth-beta-v20.apk">Download</a></div></div></header>
-<main id="main"><div class="page-hd"><div class="wrap"><p class="eyebrow">House Registry · Coin Exchange</p><h1>Market</h1><p class="lead">Browse High City plots and spend gold your character earned. Fixed-price only; bidding and auctions are unavailable.</p></div></div>
-<section class="band"><div class="wrap"><section class="panel" id="holdings-panel"><h2 class="panel-title">Selected Character</h2><div class="panel-body"><div id="holdings-empty"><p class="muted small">Sign in and select an account-owned character to buy or list property.</p><a class="btn btn-ghost btn-block" href="account.html#characters">Choose character</a></div><div id="holdings-body" hidden><p class="holdings-name"><strong id="holdings-name">—</strong></p><p class="muted small">World: <span id="holdings-world">—</span></p><p class="holdings-gold"><span class="gold" id="holdings-gold">—</span> gold</p><span id="holdings-premium" hidden></span></div></div></section><div class="tabs" role="tablist" aria-label="Market"><button class="tab" role="tab" aria-controls="registry" aria-selected="true">House Registry</button><button class="tab" role="tab" aria-controls="exchange" aria-selected="false" tabindex="-1">Coin Exchange</button></div><section role="tabpanel" id="registry"><article class="parchment"><p class="lede">Find primary plots and player resale listings without turning browser state into ownership.</p><p>Choose a selected character before a purchase. The review step shows the server-backed price and available gold; the registry refreshes after every accepted change.</p><p class="notice"><strong>Fixed-price only.</strong> Bidding and auctions are not implemented.</p></article>
+<main id="main"><div class="page-hd"><div class="wrap"><p class="eyebrow">Rookguard · High City</p><h1>Market</h1><p class="lead">Trade with other players, browse High City plots and spend earned gold.</p></div></div>
+<section class="band"><div class="wrap"><section class="panel" id="holdings-panel"><h2 class="panel-title">Selected Character</h2><div class="panel-body"><div id="holdings-empty"><p class="muted small">Sign in and select an account-owned character to trade items or property.</p><a class="btn btn-ghost btn-block" href="account.html#characters">Choose character</a></div><div id="holdings-body" hidden><p class="holdings-name"><strong id="holdings-name">—</strong></p><p class="muted small">World: <span id="holdings-world">—</span></p><p class="holdings-gold"><span class="gold" id="holdings-gold">—</span> gold</p><span id="holdings-premium" hidden></span></div></div></section><div class="tabs" role="tablist" aria-label="Market"><button class="tab" id="wellmarket-tab" role="tab" aria-controls="wellmarket" aria-selected="true">Wellmarket</button><button class="tab" role="tab" aria-controls="registry" aria-selected="false" tabindex="-1">House Registry</button><button class="tab" role="tab" aria-controls="exchange" aria-selected="false" tabindex="-1">Coin Exchange</button></div><section role="tabpanel" id="wellmarket" aria-labelledby="wellmarket-tab">
+  <div class="wellmarket-heading">
+    <div><h2 class="section-title">Rookguard Wellmarket</h2><p>Buy and sell items from your character’s pack for earned gold.</p></div>
+    <button class="btn btn-ghost" id="wellmarket-refresh" type="button" hidden>Refresh market</button>
+  </div>
+  <p class="surface-status" id="wellmarket-status" role="status">Loading Wellmarket…</p>
+  <div id="wellmarket-board" hidden>
+    <div class="wellmarket-grid">
+      <section class="panel" aria-labelledby="wellmarket-offers-title">
+        <h3 id="wellmarket-offers-title">Items for sale</h3>
+        <div id="wellmarket-listings"></div>
+        <div id="wellmarket-pages" class="wellmarket-row" hidden>
+          <button id="wellmarket-prev" class="btn btn-ghost" type="button">Previous offers</button>
+          <span id="wellmarket-page"></span>
+          <button id="wellmarket-next" class="btn btn-ghost" type="button">Next offers</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="wellmarket-list-title">
+        <h3 id="wellmarket-list-title">List from your pack</h3>
+        <form class="account-form" id="wellmarket-list">
+          <div class="field"><label for="wellmarket-item">Item</label><select id="wellmarket-item" required></select></div>
+          <div class="field"><label for="wellmarket-price">Asking price in gold</label><input id="wellmarket-price" type="number" inputmode="numeric" min="1" max="1000000" step="1" required></div>
+          <button type="submit" class="btn btn-gold">Review listing</button>
+        </form>
+        <p id="wellmarket-pack-empty" hidden>No eligible items available to list.</p>
+        <h4>Your listings</h4><div id="wellmarket-own"></div>
+      </section>
+      <section class="panel" id="wellmarket-metrics" aria-labelledby="wellmarket-stock-title">
+        <h3 id="wellmarket-stock-title">Stock for sale</h3><div id="wellmarket-stock"></div>
+        <dl class="wellmarket-gold"><dt>Gold in player wallets</dt><dd id="wellmarket-gold"></dd></dl>
+      </section>
+      <section class="panel" aria-labelledby="wellmarket-sales-title">
+        <h3 id="wellmarket-sales-title">Recent sales</h3><div id="wellmarket-sales"></div>
+      </section>
+    </div>
+  </div>
+  <dialog class="confirm-dialog" id="wellmarket-confirm" aria-labelledby="wellmarket-confirm-title">
+    <form method="dialog" class="confirm-card">
+      <h2 class="news-title" id="wellmarket-confirm-title">Review trade</h2>
+      <dl class="summary-list">
+        <div><dt>Character</dt><dd id="wellmarket-confirm-character"></dd></div>
+        <div><dt>Item</dt><dd id="wellmarket-confirm-item"></dd></div>
+        <div><dt>Price</dt><dd id="wellmarket-confirm-price"></dd></div>
+        <div id="wellmarket-confirm-wallet-row"><dt>Gold after purchase</dt><dd id="wellmarket-confirm-wallet"></dd></div>
+      </dl>
+      <div class="confirm-actions"><button class="btn btn-ghost" value="cancel">Go back</button><button type="button" id="wellmarket-confirm-submit" class="btn btn-gold">Confirm</button></div>
+    </form>
+  </dialog>
+</section>
+<section role="tabpanel" id="registry" hidden><article class="parchment"><p class="lede">Find primary plots and player resale listings without turning browser state into ownership.</p><p>Choose a selected character before a purchase. The review step shows the server-backed price and available gold; the registry refreshes after every accepted change.</p><p class="notice"><strong>Fixed-price only.</strong> Bidding and auctions are not implemented.</p></article>
         <!-- Keep status adjacent to the grid so its error state suppresses the duplicate placeholder. -->
         <div class="surface-status" id="market-status" role="status" aria-live="polite">Loading the server registry…</div>
         <div class="houses-grid" id="houses-grid" aria-live="polite"></div></section><section role="tabpanel" id="exchange" hidden><article class="parchment"><p class="lede">A small server-backed catalog for earned gold.</p><p>The server supplies every product, description, and price. A purchase requires a signed-in account, its selected character, a valid security token, and server acceptance.</p></article>
@@ -24,4 +73,4 @@
     </dialog><dialog class="confirm-dialog" id="shop-confirm-dialog" aria-labelledby="shop-confirm-title"><form method="dialog" class="confirm-card"><p class="hero-kicker">REVIEW GOLD PURCHASE</p><h2 class="news-title" id="shop-confirm-title">Confirm with the realm</h2><dl class="summary-list"><div><dt>Character</dt><dd id="shop-confirm-character">—</dd></div><div><dt>Item</dt><dd id="shop-confirm-item">—</dd></div><div><dt>Price</dt><dd id="shop-confirm-price">—</dd></div><div><dt>Available gold</dt><dd id="shop-confirm-balance">—</dd></div><div><dt>Resulting balance</dt><dd id="shop-confirm-result">—</dd></div></dl><p class="field-error" id="shop-confirm-error" aria-live="polite"></p><div class="confirm-actions"><button class="btn btn-ghost" value="cancel">Cancel</button><button class="btn btn-gold" id="shop-confirm-submit" type="button">Confirm purchase</button></div></form></dialog></main>
 <footer class="ftr"><div class="wrap"><nav aria-label="Footer"><ul><li><a href="download.html">Download</a></li><li><a href="account.html">Account</a></li><li><a href="community.html">Community</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="support.html">Support</a></li><li><a href="media.html">Media</a></li><li><a href="world.html">World</a></li><li><a href="chronicle.html">Chronicle</a></li></ul></nav>
 <p class="small">© 2026 Akalynth · Fantasy MMORPG for Android · Game art shown is in-game pixel art.</p></div></footer>
-<script src="js/app.js" defer></script><script src="js/site.js" defer></script></body></html>
+<script src="js/wellmarket.js" defer></script><script src="js/app.js" defer></script><script src="js/site.js" defer></script></body></html>

@@ -82,6 +82,11 @@ a.panel:hover{border-color:var(--brass)}
 .step .n{font:700 var(--fs-5)/56px var(--font-pixel);text-align:center;background:var(--charcoal);border:var(--frame) solid var(--brass);color:var(--brass);width:56px;height:56px}
 .shot{background:var(--charcoal);border:var(--frame) solid var(--iron-3);padding:var(--s-2)}
 .shot figcaption{font:500 var(--fs-1)/1.4 var(--font-pixel);color:var(--text-dim);padding-top:var(--s-2)}
+.outfit-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s-4)}
+.outfit-preview{margin:0}
+.outfit-preview figcaption{text-align:center;color:var(--text);font-size:var(--fs-3)}
+.outfit-preview > div{display:flex;align-items:flex-end;justify-content:center;gap:var(--s-2)}
+.outfit-preview img{height:128px;width:auto;max-width:45%;object-fit:contain;object-position:center bottom}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-4)}
 .chip{display:inline-flex;align-items:center;min-height:32px;padding:0 var(--s-3);border:2px solid var(--line);font:600 var(--fs-1)/1 var(--font-pixel);color:var(--ivory-dim);background:var(--charcoal)}
 .chip.ok{border-color:var(--moss-hi);color:var(--moss-hi)}
