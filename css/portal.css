@@ -26,3 +26,6 @@
 @media(max-width:699px){.portal-grid,.forum-board-list{grid-template-columns:1fr}.summary-list div{grid-template-columns:1fr;gap:.2rem}}
 .tabs a.tab{display:inline-flex;align-items:center;text-decoration:none}.tab[aria-current=page]{background:var(--iron-2);color:var(--ivory);border-color:var(--brass)}
 .dl-card--primary{border-color:var(--brass)}
+
+/* The status already reports the market failure; hide its duplicate grid placeholder. */
+#market-status[data-kind="error"] + #houses-grid > .parchment:only-child{display:none}

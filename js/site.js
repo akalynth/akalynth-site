@@ -5,6 +5,21 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
   var account=document.querySelector('.account-control'), cta=document.querySelector('.hdr-cta'), navList=n&&n.querySelector('ul');
   if(account&&cta&&navList){var item=document.createElement('li');item.className='mobile-account';var mq=window.matchMedia('(max-width:1099px)');function placeAccount(){if(mq.matches){navList.appendChild(item);item.appendChild(account)}else{cta.insertBefore(account,cta.firstChild);item.remove()}}placeAccount();mq.addEventListener('change',placeAccount)}
+  document.querySelectorAll('[data-android-published]').forEach(function(hook){
+    var display=hook.parentElement.querySelector('[data-published-display]');
+    if(!display)return;
+    function updatePublished(){
+      var raw=hook.textContent, date=new Date(raw);
+      display.textContent=raw;
+      display.setAttribute('datetime',raw);
+      if(raw.trim()&&!isNaN(date.getTime())){
+        var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        display.textContent=date.getUTCDate()+' '+months[date.getUTCMonth()]+' '+date.getUTCFullYear()+', '+String(date.getUTCHours()).padStart(2,'0')+':'+String(date.getUTCMinutes()).padStart(2,'0')+' UTC';
+      }
+    }
+    updatePublished();
+    new MutationObserver(updatePublished).observe(hook,{characterData:true,childList:true,subtree:true});
+  });
   var forum=document.getElementById('forum-root');
   if(forum){forum.querySelectorAll('h1').forEach(function(h){var replacement=document.createElement('h2');replacement.className=h.className;replacement.textContent=h.textContent;h.replaceWith(replacement)})}
   var accountTabs=document.querySelector('[data-page=account] nav.tabs');
