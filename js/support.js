@@ -7,13 +7,13 @@
   var copy = document.getElementById("copy-diagnostics");
   if (!form || !output || !status || !copy) return;
   var release = window.AKALYNTH_ANDROID_RELEASE || {
-    version_code: 2026120403,
-    version_name: "0.1.26-prod-v20",
-    apk_sha256: "eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b",
-    size_bytes: 43091552,
-    required: true,
-    published_at: "2026-12-04T22:17:13Z",
-    source_commit: "151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68",
+    version_code: 2026120505,
+    version_name: "0.1.31-prod-v25",
+    apk_sha256: "2f178ec57db5f991dc0a4fbe7d3fe1f993868cdeac1aebd7a31c55526974a5af",
+    size_bytes: 43762586,
+    required: false,
+    published_at: "2026-12-05T18:05:24Z",
+    source_commit: "7ffc96f78bcd2117956eed0819f3f3081a492708",
   };
 
   function safeValue(name) {
