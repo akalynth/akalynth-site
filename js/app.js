@@ -959,8 +959,7 @@
             (selected ? "Selected" : "Select character") +
             "</button>" +
             (selected
-              ? '<a class="btn btn-gold btn-block character-play-link" data-android-download href="' + DOWNLOAD_URL + '" download>Download / open Akalynth on Android</a>' +
-                '<a class="btn btn-ghost btn-block" href="download.html">Android install notes</a>'
+              ? '<a class="btn btn-gold btn-block character-play-link" href="download.html">Install Akalynth on Android</a>'
               : "") +
             "</article>"
           );
