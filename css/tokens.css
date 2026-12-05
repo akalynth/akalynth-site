@@ -1,0 +1,26 @@
+/* AKALYNTH web tokens — PROPOSED / DRAFT v1 (2026-12-05)
+   Palette rule: NO orange/amber, NO navy/blue (links included). Deep red = danger only.
+   Contrast pairs verified >= 4.5:1 in checks.txt. */
+@font-face{font-family:"Pixelify Sans";src:url("../assets/font/PixelifySans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* colour */
+  --charcoal:#0B0C0B; --iron:#1C1B19; --iron-2:#2A2825; --iron-3:#3A372F; --line:#5A513F;
+  --ivory:#F5F1E8; --ivory-dim:#CFC8B8; --ivory-mute:#A9A292;
+  --brass:#B89B62; --brass-hi:#D2BC8A; --brass-lo:#7A6640;
+  --plum:#4A2E4A; --plum-hi:#C7A3C4;
+  --moss:#3F4F2E; --moss-hi:#A9BD84;
+  --danger:#8E2A22; --danger-hi:#E3A49B;
+  --bg:var(--charcoal); --surface:var(--iron); --text:var(--ivory); --text-dim:var(--ivory-dim);
+  --link:var(--ivory); --link-line:var(--brass); --focus:var(--ivory);
+  /* type */
+  --font-pixel:"Pixelify Sans","Courier New",monospace;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --font-mono:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;
+  --fs-1:.875rem; --fs-2:1rem; --fs-3:1.125rem; --fs-4:1.375rem; --fs-5:1.75rem; --fs-6:2.25rem; --fs-7:3rem; --fs-8:4rem;
+  --lh-tight:1.1; --lh-body:1.6;
+  /* space (4px grid) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  /* shape */
+  --frame:4px; --radius:0; --tap:48px; --maxw:1200px;
+  --shadow:0 0 0 2px var(--charcoal),0 6px 0 0 rgba(0,0,0,.45);
+}

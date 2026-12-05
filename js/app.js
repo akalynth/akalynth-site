@@ -15,17 +15,20 @@
       : /(^|\.)(beta|staging|sim)\.akalynth\.com$/.test(location.hostname)
         ? location.origin // lane sites talk to their own same-origin /v1 (proxied to the lane server)
         : "https://" + "api." + "akalynth.com");
-  var DOWNLOAD_URL = "/download/akalynth-beta-v12.apk";
+  var DOWNLOAD_URL = "/download/akalynth-beta-v20.apk";
   var ANDROID_RELEASE_FALLBACK = {
     ok: true,
     lane: "prod",
-    version_code: 2026082401,
-    version_name: "0.1.19-prod-v12",
+    version_code: 2026120403,
+    version_name: "0.1.26-prod-v20",
     apk_url: DOWNLOAD_URL,
-    apk_sha256: "cb71b7f77c0fcb35162d0bfb92deb70e3d1efa65794d223309dd1d4c76e8b613",
-    size_bytes: 38406199,
-    required: false,
-    published_at: "2026-08-24T22:16:56.000Z",
+    apk_sha256: "eb3a603e5b847910fc562ff1b3919dd80e74791f86cc233ae2a7785ac9bb971b",
+    size_bytes: 43091552,
+    required: true,
+    published_at: "2026-12-04T22:17:13Z",
+    source_commit: "151e5fdd7b33e8c8831e3dab31fc8a7cb42aeb68",
+    ui_contract: "hud-v2-four-way",
+    signing_certificate_sha256: "47716d7964aba535224ec336ead9c3499ab1f5bac5b485fa59ec9fd08d7c4980",
   };
   var CSRF_COOKIE = "akalynth_csrf";
   var CSRF_STORE = "akalynth.csrf.v1";
@@ -393,18 +396,21 @@
       else link.removeAttribute("aria-current");
     });
   }
-  function activateTab(name) {
-    if (!name || !document.getElementById(name)) return;
+  function activateTab(name, moveFocus) {
+    var panel = document.getElementById(name);
+    if (!panel || !panel.classList.contains("tab-panel")) return;
     $all(".tab-panel").forEach(function (panel) {
       var active = panel.id === name;
       panel.classList.toggle("is-active", active);
       panel.hidden = !active;
     });
     syncNavActive(name);
-    if (window.location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    if (moveFocus !== false && window.location.hash !== "#" + name) {
+      history.replaceState(null, "", "#" + name);
+    }
     var main = $("#main");
-    if (main) main.focus({ preventScroll: true });
-    window.scrollTo({
+    if (moveFocus !== false && main) main.focus({ preventScroll: true });
+    if (moveFocus !== false) window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
@@ -427,7 +433,7 @@
     });
     var initial = (window.location.hash || "").replace("#", "");
     var valid = panels.map(function (p) { return p.id; });
-    activateTab(valid.indexOf(initial) !== -1 ? initial : "home");
+    if (!initial || valid.indexOf(initial) !== -1) activateTab(initial || "home", false);
   }
 
   // ---- Portal state --------------------------------------------------------
