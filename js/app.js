@@ -246,7 +246,8 @@
       typeof entry.name === "string" &&
       validWorldId(entry.world_id) &&
       validSex(entry.sex) &&
-      validOutfitId(entry.outfit_id)
+      (validOutfitId(entry.outfit_id) ||
+        /^(male|female)_(rookguard_citizen|knight|cleric|scout|wizard)$/.test(entry.outfit_id))
     );
   }
 
@@ -1677,7 +1678,10 @@
     return loading;
   }
 
+  var refreshWellmarket;
+
   function renderAll() {
+    if (refreshWellmarket) refreshWellmarket();
     renderHoldings();
     renderIdentityControls();
     applyAccountGates();
@@ -1752,6 +1756,12 @@
   }
 
   function boot() {
+    if ($("#wellmarket")) {
+      refreshWellmarket = window.createWellmarket(api, selectedCharacter, accountActionBlockedMessage, function (balance) {
+        state.goldBalance = balance;
+        renderHoldings();
+      });
+    }
     initTabs();
     initNav();
     initMisc();
