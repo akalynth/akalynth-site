@@ -123,6 +123,7 @@ for literal in \
 done
 
 require_literal "account.html" 'id="account-portal-root"' "Account character portal hook"
+require_literal "download.html" 'href="fdroidrepos://fdroid.akalynth.com/fdroid/repo?fingerprint=AAEBFCD0DA78124FBAC56D7D383D3DCAE411BB8F6BFFAB44932E18AEB92F9E3A"' "Pinned Akalynth repository install link"
 require_literal "download.html" 'href="/download/akalynth-beta-v25.apk"' "Immutable direct Android v25 download"
 require_literal "download.html" 'href="/download/akalynth-beta-v25.apk.sha256"' "Immutable direct Android v25 checksum"
 require_literal "download.html" 'data-android-release-inspector' "Public Android release inspector"
@@ -407,8 +408,6 @@ for page in pages:
     parser.feed(source)
     if re.search(r"(?:href|src)\s*=\s*[\"']/play(?:/|[\"'])", source, re.IGNORECASE):
         errors.append(f"{page}: browser-play route is forbidden")
-    if re.search(r"f[ -]?droid", source, re.IGNORECASE):
-        errors.append(f"{page}: F-Droid distribution reference is forbidden")
     visible = " ".join(parser.visible)
     visible = visible.replace("akalynth-beta-v25.apk.sha256", "")
     visible = visible.replace("akalynth-beta-v25.apk", "")
@@ -417,8 +416,6 @@ for page in pages:
         errors.append(f"{page}: visible release-stage wording is forbidden: {match.group(0)!r}")
     if re.search(r"play\s+in\s+(?:your\s+)?browser", visible, re.IGNORECASE):
         errors.append(f"{page}: browser-play marketing wording is forbidden")
-    if re.search(r"f[ -]?droid", visible, re.IGNORECASE):
-        errors.append(f"{page}: F-Droid distribution wording is forbidden")
     for href in parser.apk_hrefs:
         if href not in {canonical_apk, canonical_checksum}:
             errors.append(f"{page}: non-canonical APK/checksum target: {href}")
@@ -437,8 +434,6 @@ for relative in (Path("js/app.js"), Path("js/forum.js"), Path("js/support.js")):
         errors.append(f"{relative}: browser-play route is forbidden")
     if re.search(r"play\s+in\s+(?:your\s+)?browser", source, re.IGNORECASE):
         errors.append(f"{relative}: browser-play marketing wording is forbidden")
-    if re.search(r"f[ -]?droid", source, re.IGNORECASE):
-        errors.append(f"{relative}: F-Droid distribution wording is forbidden")
     for token in js_string_re.findall(source):
         value = token[1:-1]
         value = value.replace(canonical_checksum, "")
