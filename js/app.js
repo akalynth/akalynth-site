@@ -588,6 +588,9 @@
     } else {
       if (empty) empty.hidden = false;
       if (body) body.hidden = true;
+      setText("#holdings-name", "");
+      setText("#holdings-world", "");
+      setText("#holdings-gold", "");
     }
   }
   function renderIdentityControls() {

@@ -10,7 +10,7 @@ window.createWellmarket = function createWellmarket(request, selectedCharacter, 
   let revision = 0;
   let page = 1;
   let displayedCharacterId;
-  let pending = false;
+  let pending = null;
   let review = null;
 
   function status(message) { el("status").textContent = message; }
@@ -151,7 +151,7 @@ window.createWellmarket = function createWellmarket(request, selectedCharacter, 
   el("confirm-submit").addEventListener("click", async () => {
     const target = review;
     if (pending || !target || target.characterId !== selectedCharacter()?.character_id || actionBlocked()) return;
-    pending = true;
+    pending = target;
     review = null;
     dialog.close();
     board.hidden = true;
@@ -172,11 +172,13 @@ window.createWellmarket = function createWellmarket(request, selectedCharacter, 
       else if (rejected) message = "The market declined this change. Check the refreshed listings.";
       else message = "Trade outcome unknown. Check your pack, wallet and listings before trying again.";
     } finally {
-      pending = false;
-      el("refresh").disabled = false;
-      if (target.characterId === selectedCharacter()?.character_id) {
-        page = 1;
-        await refresh(message);
+      if (pending === target) {
+        pending = null;
+        el("refresh").disabled = false;
+        if (target.characterId === selectedCharacter()?.character_id) {
+          page = 1;
+          await refresh(message);
+        }
       }
     }
   });
@@ -191,8 +193,13 @@ window.createWellmarket = function createWellmarket(request, selectedCharacter, 
     if (id === displayedCharacterId) return;
     displayedCharacterId = id;
     page = 1;
+    pending = null;
+    el("refresh").disabled = false;
     form.reset();
-    el("item").replaceChildren();
+    for (const field of ["item", "listings", "own", "stock", "sales", "gold", "page",
+      "confirm-character", "confirm-item", "confirm-price", "confirm-wallet"]) {
+      el(field).replaceChildren();
+    }
     refresh();
   };
 };
